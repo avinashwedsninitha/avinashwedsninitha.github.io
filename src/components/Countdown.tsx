@@ -26,6 +26,10 @@ export function Countdown() {
 
   return (
     <section className="section countdown" id="countdown">
+      <Reveal className="countdown-art">
+        <span className="countdown-halo" aria-hidden />
+        <img src={wedding.countdownCutout} alt={`${wedding.groom.name} and ${wedding.bride.name}`} loading="lazy" decoding="async" />
+      </Reveal>
       <Reveal>
         <p className="eyebrow">Counting the days</p>
         <h2 className="section-title">Until we say “I do”</h2>

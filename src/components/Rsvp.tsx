@@ -9,6 +9,7 @@ export function Rsvp() {
     <section className="section rsvp" id="rsvp">
       <FloralSpray className="rsvp-spray" />
       <Reveal className="rsvp-card">
+        <img className="rsvp-couple" src={wedding.closingCutout} alt="" loading="lazy" decoding="async" />
         <Cross className="rsvp-cross" />
         <p className="eyebrow">Kindly respond</p>
         <h2 className="section-title">Bless us with your presence</h2>

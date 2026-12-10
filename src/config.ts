@@ -45,9 +45,15 @@ export const wedding = {
   dateLabel: 'Wednesday, 13th January 2027',
   cityLabel: 'Vanasthalipuram, Hyderabad',
 
-  /** Cut-out photos (transparent background). */
-  heroCutout: 'images/couple-garland.webp',
-  coupleCutout: 'images/couple-seated.webp',
+  /** Full-screen first photo: portrait for phones, landscape for wide screens. */
+  heroPhotos: {
+    portrait: 'images/hero-portrait.webp',
+    landscape: 'images/hero-landscape.webp',
+  },
+  /** Cut-outs and illustrations with transparent backgrounds. */
+  coupleCutout: 'images/ghibli-garland.webp',
+  closingCutout: 'images/ghibli-festive.webp',
+  countdownCutout: 'images/ghibli-couple.webp',
   storyCutout: 'images/couple-rings.webp',
 
   hashtag: '#AvinashWedsNinitha',
