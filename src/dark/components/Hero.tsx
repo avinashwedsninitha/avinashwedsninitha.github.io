@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react'
 import { wedding } from '../config'
 import { Cross } from './Ornaments'
-import { Candle, GothicFrame, GoldRule, Rays } from './Glass'
+import { GoldRule, Rays } from './Glass'
 
 const step = (i: number) => ({ '--i': i }) as CSSProperties
 
-/** Hero: the couple at the altar, framed by a gothic arch of gold line and two candles. */
+/** Hero: the whole painting of the couple in a soft golden glow. */
 export function Hero({ ready }: { ready: boolean }) {
   return (
     <header className={`p-hero ${ready ? 'is-ready' : ''}`} id="top">
@@ -16,10 +16,7 @@ export function Hero({ ready }: { ready: boolean }) {
         </p>
 
         <div className="hero-stage h-step" style={step(1)}>
-          <GothicFrame className="hero-arch" />
           <span className="hero-halo" aria-hidden />
-          <Candle className="hero-candle left" />
-          <Candle className="hero-candle right" delay={0.7} />
           <img className="hero-art" src={wedding.heroArt} alt={`${wedding.groom.name} and ${wedding.bride.name}`} />
         </div>
 

@@ -4,7 +4,7 @@ import * as THREE from 'three'
  * A cathedral drawn in lines of gold light. The camera glides down the nave
  * towards the altar, where drifting light gathers into a cross and then the
  * couple's monogram. Opening the invitation flies the camera through the
- * light; afterwards the nave keeps drifting slowly behind the page.
+ * light; then the scene ends, so the page has a background of its own.
  */
 
 const GOLD = new THREE.Color('#d9b566')
@@ -18,7 +18,7 @@ const SHAPES_Z = -25.2
 
 type V = THREE.Vector3
 type Tween = { key: 'uT1' | 'uT2' | 'uT3'; from: number; to: number; start: number; dur: number }
-type Mode = 'intro' | 'fly' | 'drift'
+type Mode = 'intro' | 'fly' | 'done'
 
 /** A pointed (gothic) arch spanning -w..w in (u, y), springing at y = sy. */
 function pointed(w: number, r: number, sy: number, steps = 18): [number, number][] {
@@ -300,7 +300,6 @@ export class CathedralScene {
   private camera: THREE.PerspectiveCamera
   private shapes?: THREE.ShaderMaterial
   private timed: THREE.ShaderMaterial[] = []
-  private altar: THREE.ShaderMaterial[] = []
   private tweens: Tween[] = []
   private raf = 0
   private disposed = false
@@ -434,7 +433,6 @@ export class CathedralScene {
     const pts = new THREE.Points(g, this.shapes)
     pts.frustumCulled = false
     this.scene.add(pts)
-    this.altar.push(this.shapes)
 
     this.clock.start()
     this.loop()
@@ -463,7 +461,7 @@ export class CathedralScene {
   }
 
   setActive(on: boolean) {
-    if (on === this.active) return
+    if (on === this.active || this.mode === 'done') return
     this.active = on
     if (on && !this.disposed) this.loop()
   }
@@ -491,21 +489,12 @@ export class CathedralScene {
     } else if (this.mode === 'fly') {
       const k = Math.min(1, e / 1.8)
       cam.position.z = this.flyFrom - 14 * k * k * k
-      if (k >= 1) {
-        // hidden by the flash of light: settle into a slow endless walk
-        this.mode = 'drift'
-        this.modeStart = t
-        this.altar.forEach((m) => (m.visible = false))
-      }
-    } else {
-      cam.position.z = 3 - ((e * 0.22) % BAY)
-      cam.position.y = 0.6
+      if (k >= 1) this.mode = 'done' // hidden by the flash of light
     }
     this.eased.x += (this.pointer.x - this.eased.x) * 0.04
     this.eased.y += (this.pointer.y - this.eased.y) * 0.04
     cam.position.x = this.eased.x * 0.8 + Math.sin(t * 0.15) * 0.15
-    const look = this.mode === 'drift' ? new THREE.Vector3(0, 1.4, cam.position.z - 20) : LOOK
-    cam.lookAt(look.x + this.eased.x * 0.6, look.y - this.eased.y * 0.6, look.z)
+    cam.lookAt(LOOK.x + this.eased.x * 0.6, LOOK.y - this.eased.y * 0.6, LOOK.z)
   }
 
   private loop = () => {
@@ -521,6 +510,13 @@ export class CathedralScene {
       })
     }
     this.moveCamera(t)
+    if (this.mode === 'done') {
+      // the opening is over: clear the canvas and stop drawing for good
+      this.renderer.clear()
+      cancelAnimationFrame(this.raf)
+      this.active = false
+      return
+    }
     this.renderer.render(this.scene, this.camera)
   }
 

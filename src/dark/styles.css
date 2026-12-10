@@ -1,5 +1,5 @@
 /* =========================================================
-   Night cathedral — black, candle gold and ivory
+   Night cathedral opening, then midnight blue, gold and ivory
    ========================================================= */
 
 :root {
@@ -80,8 +80,36 @@ a {
   opacity: 0;
   transition: opacity 2.6s ease;
   background:
-    radial-gradient(ellipse at 50% 10%, rgba(240, 213, 144, 0.14), transparent 55%),
-    var(--night);
+    radial-gradient(ellipse at 50% -10%, rgba(240, 213, 144, 0.22), transparent 50%),
+    radial-gradient(circle at 0% 45%, rgba(91, 63, 154, 0.35), transparent 40%),
+    radial-gradient(circle at 100% 75%, rgba(46, 58, 140, 0.4), transparent 42%),
+    radial-gradient(circle at 30% 110%, rgba(168, 90, 106, 0.22), transparent 40%),
+    linear-gradient(180deg, #141a45 0%, #10123a 50%, #0d0f2e 100%);
+}
+
+/* twinkling gold, like light on a wedding veil */
+.sky-dawn::before,
+.sky-dawn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, #f6e2b0 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 72%, #f6e2b0 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 64% 34%, #fff4d6 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 58%, #f6e2b0 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 22% 88%, #fff4d6 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 92%, #f6e2b0 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 50% 8%, #fff4d6 50%, transparent 51%);
+  background-size: 280px 320px;
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+.sky-dawn::after {
+  background-size: 190px 230px;
+  background-position: 60px 90px;
+  animation-delay: -2.5s;
+  opacity: 0.7;
 }
 
 .sky.is-dawn .sky-dawn {
@@ -171,7 +199,7 @@ a {
   padding: 100px 22px;
   text-align: center;
   overflow: clip;
-  background: linear-gradient(180deg, rgba(7, 7, 13, 0.86), rgba(7, 7, 13, 0.78) 50%, rgba(7, 7, 13, 0.86));
+  background: linear-gradient(180deg, rgba(13, 15, 46, 0.35), rgba(13, 15, 46, 0.1) 50%, rgba(13, 15, 46, 0.35));
   border-top: 1px solid var(--line-faint);
 }
 
@@ -201,60 +229,6 @@ a {
 .gothic-frame .inner {
   stroke-width: 0.6;
   opacity: 0.4;
-}
-
-/* candle */
-.candle {
-  position: relative;
-  display: inline-block;
-  width: 14px;
-  height: 64px;
-}
-
-.candle .wax {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 70%;
-  border-radius: 3px 3px 2px 2px;
-  background: linear-gradient(90deg, #cdbf9f 0%, #fbf3e0 45%, #e2d4b4 100%);
-  box-shadow: 0 -3px 10px rgba(255, 210, 130, 0.35);
-}
-
-.candle .wick {
-  position: absolute;
-  left: 50%;
-  bottom: 70%;
-  width: 1.5px;
-  height: 6px;
-  margin-left: -0.75px;
-  background: #3a2a18;
-}
-
-.candle .flame {
-  position: absolute;
-  left: 50%;
-  bottom: calc(70% + 4px);
-  width: 9px;
-  height: 18px;
-  margin-left: -4.5px;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: radial-gradient(ellipse at 50% 78%, #fff 0%, #fff4c8 25%, #ffc861 55%, rgba(255, 140, 40, 0) 80%);
-  transform-origin: 50% 90%;
-  animation: flicker 2.4s ease-in-out infinite;
-}
-
-.candle .flame-glow {
-  position: absolute;
-  left: 50%;
-  bottom: calc(70% - 10px);
-  width: 70px;
-  height: 70px;
-  margin-left: -35px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 200, 110, 0.35) 0%, rgba(255, 170, 70, 0.1) 40%, transparent 70%);
-  animation: glow 2.4s ease-in-out infinite;
 }
 
 .p-btn {
@@ -477,7 +451,6 @@ a {
   padding: 56px 16px 90px;
   text-align: center;
   overflow: clip;
-  background: radial-gradient(ellipse at 50% 45%, rgba(7, 7, 13, 0.25) 0%, rgba(7, 7, 13, 0.75) 75%);
 }
 
 .rays {
@@ -520,20 +493,15 @@ a {
 /* the painting sits whole inside a tall arch drawn in gold */
 .hero-stage {
   position: relative;
-  width: min(92vw, 560px, 70vh);
-  margin: 10px 0 0;
-  padding: 36% 7% 4%;
-}
-
-.hero-arch path {
-  opacity: 0.9;
+  width: min(94vw, 600px, 80vh);
+  margin: 18px 0 0;
 }
 
 .hero-halo {
   position: absolute;
-  inset: 22% 4% 0;
+  inset: -12% -6% 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(240, 213, 144, 0.22) 0%, rgba(212, 174, 94, 0.08) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(240, 213, 144, 0.3) 0%, rgba(212, 174, 94, 0.1) 45%, transparent 70%);
   animation: breathe 6s ease-in-out infinite;
 }
 
@@ -544,20 +512,6 @@ a {
   -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.6));
-}
-
-.hero-candle {
-  position: absolute !important;
-  z-index: 2;
-  bottom: -2%;
-}
-
-.hero-candle.left {
-  left: -3%;
-}
-
-.hero-candle.right {
-  right: -3%;
 }
 
 .p-names {
@@ -688,7 +642,7 @@ a {
   color: var(--gold);
 }
 
-/* ---------- countdown: four candles ---------- */
+/* ---------- countdown: gold rings ---------- */
 
 .cd-art {
   position: relative;
@@ -718,20 +672,24 @@ a {
 }
 
 .cd-pane {
+  aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-}
-
-.cd-pane .candle {
-  height: 78px;
-  margin-bottom: 4px;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle, rgba(240, 213, 144, 0.1) 0%, rgba(13, 15, 46, 0.5) 70%);
+  box-shadow:
+    inset 0 0 0 4px rgba(13, 15, 46, 0.6),
+    inset 0 0 0 5px rgba(212, 174, 94, 0.25),
+    0 0 30px -10px rgba(240, 213, 144, 0.45);
 }
 
 .cd-value {
   font-family: var(--caps);
-  font-size: clamp(1.6rem, 7.4vw, 2.6rem);
+  font-size: clamp(1.4rem, 6.4vw, 2.4rem);
   line-height: 1;
   color: var(--gold-light);
   text-shadow: 0 0 18px rgba(240, 213, 144, 0.35);
@@ -739,8 +697,8 @@ a {
 
 .cd-label {
   font-family: var(--caps);
-  font-size: 0.56rem;
-  letter-spacing: 0.2em;
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -783,7 +741,10 @@ a {
 
 .person-card {
   position: relative;
-  padding: 70px 26px 30px;
+  padding: 28px 26px 30px;
+  border-radius: 22px;
+  border: 1px solid var(--line-faint);
+  background: rgba(13, 15, 46, 0.5);
 }
 
 .person-initial {
@@ -838,9 +799,16 @@ a {
 
 .story-art {
   position: relative;
-  width: min(300px, 76vw);
+  width: min(320px, 76vw);
   margin: 0 auto;
-  padding: 34% 9% 6%;
+}
+
+.story-halo {
+  position: absolute !important;
+  inset: -8% -14% 4%;
+  z-index: 0 !important;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 213, 144, 0.22) 0%, transparent 65%);
 }
 
 .story-art img {
@@ -866,12 +834,17 @@ a {
   padding: 4px 0 4px 6px;
 }
 
-.moment-candle {
-  position: absolute !important;
-  left: -41px;
-  top: -14px;
-  width: 12px !important;
-  height: 44px !important;
+.p-moment::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: 10px;
+  width: 11px;
+  height: 11px;
+  rotate: 45deg;
+  border: 1px solid var(--gold);
+  background: #141a45;
+  box-shadow: 0 0 12px rgba(240, 213, 144, 0.5);
 }
 
 .p-year {
@@ -1094,6 +1067,9 @@ a {
   max-width: 600px;
   margin: 0 auto;
   padding: 0 30px 44px;
+  border-radius: 26px;
+  border: 1px solid var(--line-faint);
+  background: rgba(13, 15, 46, 0.55);
 }
 
 .rsvp-art {
@@ -1140,25 +1116,22 @@ a {
 .p-footer {
   padding: 80px 20px 110px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(7, 7, 13, 0.9), #050509);
+  background: linear-gradient(180deg, rgba(13, 15, 46, 0.4), #0a0b24);
   border-top: 1px solid var(--line-faint);
   color: var(--ivory);
 }
 
-.footer-candles {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 22px;
-  margin-bottom: 26px;
+.footer-rings {
+  display: block;
+  width: 56px;
+  margin: 0 auto 16px;
+  color: var(--gold-light);
+  filter: drop-shadow(0 0 12px rgba(240, 213, 144, 0.45));
 }
 
-.footer-candles .candle {
-  height: 56px;
-}
-
-.footer-candles .candle.tall {
-  height: 80px;
+.footer-rings svg {
+  width: 100%;
+  height: auto;
 }
 
 .footer-names {
@@ -1237,34 +1210,13 @@ a {
 
 /* ---------- animations ---------- */
 
-@keyframes flicker {
+@keyframes twinkle {
   0%,
   100% {
-    transform: scale(1, 1) rotate(-1deg);
-  }
-  20% {
-    transform: scale(0.94, 1.08) rotate(2deg);
-  }
-  40% {
-    transform: scale(1.04, 0.95) rotate(-2deg);
-  }
-  60% {
-    transform: scale(0.97, 1.05) rotate(1deg);
-  }
-  80% {
-    transform: scale(1.02, 0.98) rotate(-1.5deg);
-  }
-}
-
-@keyframes glow {
-  0%,
-  100% {
-    opacity: 0.85;
-    scale: 1;
+    opacity: 0.35;
   }
   50% {
     opacity: 1;
-    scale: 1.08;
   }
 }
 
@@ -1379,19 +1331,13 @@ a {
   .intro-words {
     top: 66%;
   }
-  .hero-candle.left {
-    left: -9%;
-  }
-  .hero-candle.right {
-    right: -9%;
-  }
 }
 
 /* ---------- reduced motion: keep the fades, drop the movement ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .candle .flame,
-  .candle .flame-glow,
+  .sky-dawn::before,
+  .sky-dawn::after,
   .people-heart,
   .hint-dot,
   .hero-halo,

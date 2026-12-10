@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { wedding, type Person } from '../config'
 import { downloadIcs, googleCalendarUrl } from '../lib/calendar'
 import { Cross, Dove, EventIcon } from './Ornaments'
-import { Candle, GothicFrame, GoldRule } from './Glass'
+import { GothicFrame, GoldRule } from './Glass'
 import { Reveal } from './Reveal'
 
 export function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
@@ -64,7 +64,6 @@ export function Countdown() {
         <div className="cd-grid">
           {t.parts.map((p, i) => (
             <Reveal key={p.label} className="cd-pane" delay={i * 90}>
-              <Candle delay={i * 0.4} />
               <span className="cd-value">{String(p.value).padStart(2, '0')}</span>
               <span className="cd-label">{p.label}</span>
             </Reveal>
@@ -78,7 +77,6 @@ export function Countdown() {
 function PersonCard({ p, tone }: { p: Person; tone: 'mint' | 'blush' }) {
   return (
     <Reveal className={`person-card tone-${tone}`} delay={tone === 'blush' ? 160 : 60}>
-      <GothicFrame />
       <span className="person-initial pearl-script" aria-hidden>
         {p.name[0]}
       </span>
@@ -118,13 +116,12 @@ export function Story() {
     <section className="p-section p-story" id="story">
       <Heading eyebrow="By His grace" title="Our Story" />
       <Reveal className="story-art">
-        <GothicFrame />
+        <span className="story-halo" aria-hidden />
         <img src={wedding.storyCutout} alt={`${wedding.groom.name} and ${wedding.bride.name} showing their rings`} loading="lazy" decoding="async" />
       </Reveal>
       <ol className="p-timeline">
         {wedding.story.map((s, i) => (
           <Reveal as="li" key={i} className="p-moment" delay={i * 120}>
-            <Candle className="moment-candle" delay={i * 0.5} />
             <span className="p-year">{s.year}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -187,7 +184,6 @@ export function Rsvp() {
   return (
     <section className="p-section p-rsvp" id="rsvp">
       <Reveal className="rsvp-card">
-        <GothicFrame />
         <img className="rsvp-art" src={wedding.closingCutout} alt="" loading="lazy" decoding="async" />
         <Cross className="rsvp-cross" />
         <p className="p-eyebrow">Kindly respond</p>
@@ -218,11 +214,9 @@ export function Rsvp() {
 export function Footer() {
   return (
     <footer className="p-footer">
-      <div className="footer-candles">
-        <Candle delay={0.2} />
-        <Candle className="tall" />
-        <Candle delay={0.6} />
-      </div>
+      <span className="footer-rings" aria-hidden>
+        <EventIcon kind="rings" />
+      </span>
       <p className="footer-names">
         <span className="pearl-script">{wedding.groom.name[0]}</span>
         <em>&amp;</em>
