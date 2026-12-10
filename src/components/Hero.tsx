@@ -1,6 +1,7 @@
 import { wedding } from '../config'
 import { Cross, Divider } from './Ornaments'
 import { Petals } from './Petals'
+import { Bouquet, Garland } from './Florals'
 
 const step = (i: number) => ({ '--i': i }) as React.CSSProperties
 
@@ -13,6 +14,11 @@ export function Hero({ ready }: { ready: boolean }) {
         <span className="wash-b" />
         <span className="wash-c" />
       </div>
+      <Garland className="garland-top" />
+      <Bouquet corner="tl" size={200} style={{ top: 34 }} className="b-soft" />
+      <Bouquet corner="tr" size={200} style={{ top: 34 }} className="b-soft" />
+      <Bouquet corner="bl" size={250} />
+      <Bouquet corner="br" size={250} />
       <Petals count={8} />
 
       <div className="story-hero-inner">

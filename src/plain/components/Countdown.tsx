@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { wedding } from '../config'
 import { Reveal } from './Reveal'
-import { Bouquet } from './Florals'
 
 function diff(target: number) {
   const ms = Math.max(0, target - Date.now())
@@ -27,8 +26,6 @@ export function Countdown() {
 
   return (
     <section className="section countdown" id="countdown">
-      <Bouquet corner="tl" size={200} className="b-soft" />
-      <Bouquet corner="br" size={180} className="b-soft" />
       <Reveal className="countdown-art">
         <span className="countdown-halo" aria-hidden />
         <img src={wedding.countdownCutout} alt={`${wedding.groom.name} and ${wedding.bride.name}`} loading="lazy" decoding="async" />

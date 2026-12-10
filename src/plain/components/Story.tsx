@@ -1,13 +1,11 @@
 import { wedding } from '../config'
 import { Divider } from './Ornaments'
 import { Reveal } from './Reveal'
-import { Bouquet } from './Florals'
 
 export function Story() {
   if (!wedding.story.length) return null
   return (
     <section className="section story" id="story">
-      <Bouquet corner="tl" size={180} className="b-soft" />
       <Reveal>
         <p className="eyebrow">By His grace</p>
         <h2 className="section-title">Our Story</h2>

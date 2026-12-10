@@ -12,7 +12,7 @@
   --ink: #3a332c;
   --muted: #7a6f63;
 
-  --script: 'Great Vibes', cursive;
+  --script: 'Parisienne', cursive;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --caps: 'Cinzel', 'Times New Roman', serif;
 
@@ -29,7 +29,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--ivory);
+  background-color: var(--ivory);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 19px;
@@ -37,6 +37,7 @@ body {
   -webkit-font-smoothing: antialiased;
   /* faint paper grain */
   background-image:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23C9A96E' stroke-opacity='.16' stroke-width='1'><g transform='translate(30 30)'><path d='M0-11C5-6 5 6 0 11C-5 6-5-6 0-11zM-11 0C-6-5 6-5 11 0C6 5-6 5-11 0z'/><circle r='2.2'/></g><g transform='translate(90 90)'><path d='M0-11C5-6 5 6 0 11C-5 6-5-6 0-11zM-11 0C-6-5 6-5 11 0C6 5-6 5-11 0z'/><circle r='2.2'/></g><path d='M30 48C40 62 52 70 70 72M90 72C80 58 68 50 50 48' stroke-opacity='.1'/></g><g fill='%23C9A96E' fill-opacity='.18'><circle cx='90' cy='30' r='1.6'/><circle cx='30' cy='90' r='1.6'/></g></svg>"),
     radial-gradient(circle at 20% 10%, rgba(236, 211, 202, 0.25), transparent 40%),
     radial-gradient(circle at 80% 60%, rgba(124, 139, 110, 0.08), transparent 45%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -64,6 +65,55 @@ button {
 
 a {
   color: inherit;
+}
+
+/* ---------- florals ---------- */
+
+.bouquet {
+  z-index: 0;
+  max-width: 48vw;
+  max-height: 48vw;
+}
+
+.b-soft {
+  opacity: 0.85;
+}
+
+.section > :not(.bouquet):not(.garland),
+.footer > :not(.garland) {
+  position: relative;
+  z-index: 1;
+}
+
+.garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(46px, 9vw, 70px);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center top;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.footer {
+  position: relative;
+}
+
+.events {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  .bouquet {
+    max-width: 44vw;
+    max-height: 44vw;
+  }
+  .b-soft {
+    opacity: 0.7;
+  }
 }
 
 /* ---------- shared ---------- */
@@ -180,7 +230,6 @@ a {
    matching negative margin keeps the layout unchanged. */
 
 .script-ink,
-.script-light,
 .script-gold {
   display: inline-block;
   padding: 0.28em 0.32em 0.22em;
@@ -198,19 +247,9 @@ a {
   background-position: 100% 0;
 }
 
-.script-light {
-  background-image: linear-gradient(105deg, #fffaf0 0%, #fff 38%, #f1dfab 50%, #fff 62%, #fffaf0 100%);
-  background-size: 260% 100%;
-  background-position: 100% 0;
-}
-
 .script-gold {
   background-image: var(--gold-gradient);
   background-size: 200% 100%;
-}
-
-.shimmer {
-  animation: shimmer 7s ease-in-out infinite;
 }
 
 .gold-script {
@@ -222,6 +261,7 @@ a {
   background-clip: text;
   color: transparent;
 }
+
 
 /* ---------- gold calligraphy intro ---------- */
 
@@ -239,22 +279,21 @@ a {
   background: radial-gradient(ellipse at 50% 45%, #fffcf6 0%, #f6eddf 60%, #ecdfc9 100%);
   -webkit-tap-highlight-color: transparent;
   transition:
-    opacity 1.2s ease,
-    filter 1.2s ease,
-    transform 1.2s ease,
-    visibility 0s linear 1.2s;
+    opacity 1.1s ease,
+    transform 1.1s ease,
+    visibility 0s linear 2.2s;
 }
 
 .ink-screen:focus-visible {
   outline: none;
 }
 
-.ink-screen.is-leaving {
+.ink-screen.is-opening {
   opacity: 0;
-  filter: blur(8px);
-  transform: scale(1.08);
+  transform: scale(1.04);
   visibility: hidden;
   pointer-events: none;
+  transition-delay: 1.1s, 1.1s, 1.1s;
 }
 
 .ink-glow {
@@ -266,20 +305,17 @@ a {
   animation: breathe 6s ease-in-out infinite;
 }
 
-.ink-cross {
-  position: relative;
-  width: 20px;
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: all 1.2s ease 0.2s;
-}
 
 .ink-names {
   position: relative;
-  width: min(420px, 92vw);
+  width: min(380px, 84vw, 38vh);
   overflow: visible;
-  margin: 6px 0 0;
+  margin: 0;
 }
+
+
+
+
 
 .ink-line {
   font-family: var(--script);
@@ -297,27 +333,23 @@ a {
   font-size: 58px;
 }
 
-.is-writing .ink-cross {
-  opacity: 1;
-  transform: none;
-}
 
 .is-writing .ink-1 {
   animation:
-    ink-draw 2.6s cubic-bezier(0.4, 0, 0.3, 1) 0.4s forwards,
-    ink-fill 1.4s ease 2.4s forwards;
+    ink-draw 2.2s cubic-bezier(0.4, 0, 0.3, 1) 0.3s forwards,
+    ink-fill 1.2s ease 2.1s forwards;
 }
 
 .is-writing .ink-amp {
   animation:
-    ink-draw 1.2s ease 2s forwards,
-    ink-fill 1s ease 2.8s forwards;
+    ink-draw 1s ease 1.7s forwards,
+    ink-fill 1s ease 2.4s forwards;
 }
 
 .is-writing .ink-2 {
   animation:
-    ink-draw 2.6s cubic-bezier(0.4, 0, 0.3, 1) 2.4s forwards,
-    ink-fill 1.4s ease 4.4s forwards;
+    ink-draw 2.2s cubic-bezier(0.4, 0, 0.3, 1) 1.9s forwards,
+    ink-fill 1.2s ease 3.7s forwards;
 }
 
 .ink-dove {
@@ -331,10 +363,9 @@ a {
 }
 
 .is-writing .ink-dove {
-  animation: dove-fly 5.5s ease-in-out 1.2s forwards;
+  animation: dove-fly 5.5s ease-in-out 0.8s forwards;
 }
 
-.ink-date,
 .ink-hint {
   position: relative;
   opacity: 0;
@@ -342,33 +373,175 @@ a {
   transition: all 1.2s ease;
 }
 
-.ink-date {
-  margin: 8px 0 0;
-  font-family: var(--caps);
-  font-size: 0.78rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink);
-  transition-delay: 5.2s;
-}
+
 
 .ink-hint {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 34px 0 0;
+  margin: 30px 0 0;
   font-family: var(--caps);
   font-size: 0.68rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #9c7a3c;
-  transition-delay: 5.8s;
+  transition-delay: 3.4s;
 }
 
-.is-writing .ink-date,
 .is-writing .ink-hint {
   opacity: 1;
   transform: none;
+}
+
+/* envelope (sits under the gold names) */
+
+.envelope {
+  position: relative;
+  width: min(300px, 76vw);
+  aspect-ratio: 1.45;
+  margin-top: 18px;
+  perspective: 900px;
+  filter: drop-shadow(0 24px 26px rgba(90, 60, 30, 0.2));
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 1s ease 0.5s,
+    transform 1s ease 0.5s;
+}
+
+.is-writing .envelope {
+  opacity: 1;
+  transform: none;
+  animation: floaty 4s ease-in-out 1.6s infinite;
+}
+
+.envelope-back,
+.envelope-front,
+.envelope-flap,
+.envelope-letter {
+  position: absolute;
+  inset: 0;
+}
+
+.envelope-back {
+  background: #e8d7bd;
+  border-radius: 6px;
+}
+
+.envelope-letter {
+  inset: 8px 14px;
+  background: var(--ivory);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 12%;
+  gap: 2px;
+  border: 1px solid var(--gold-light);
+  transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.45s;
+}
+
+.envelope-cross {
+  width: 14px;
+}
+
+.envelope-mono {
+  font-family: var(--script);
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.envelope-mono em {
+  font-style: normal;
+  font-size: 0.6em;
+  margin: 0 2px;
+}
+
+.envelope-front {
+  background: linear-gradient(160deg, #f4e9d6, #e9d8bd);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 6px;
+}
+
+.envelope-flap {
+  height: 62%;
+  background: linear-gradient(to bottom, #f0e2cb, #e6d3b6);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+  z-index: 2;
+  border-radius: 6px 6px 0 0;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 70px;
+  height: 70px;
+  translate: -50% -50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b84a58, var(--wine) 55%, #5e1a24);
+  box-shadow:
+    0 0 0 4px rgba(142, 47, 60, 0.35),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.3),
+    0 8px 16px rgba(80, 20, 30, 0.35);
+  transition:
+    scale 0.5s ease,
+    opacity 0.4s ease;
+}
+
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px dashed rgba(242, 210, 160, 0.6);
+}
+
+.seal span {
+  font-family: var(--script);
+  font-size: 1.5rem;
+  color: #f2d7a2;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.seal em {
+  font-size: 0.95rem;
+  font-style: normal;
+  margin: 0 1px;
+}
+
+.is-writing:not(.is-opening) .seal {
+  animation: seal-pulse 2.4s ease-in-out 3.4s infinite;
+}
+
+.is-opening .envelope {
+  animation: none;
+}
+
+.is-opening .seal {
+  scale: 0.4;
+  opacity: 0;
+}
+
+.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: -1;
+}
+
+.is-opening .envelope-letter {
+  transform: translateY(-62%);
+}
+
+.is-opening .ink-hint,
+.is-opening .ink-names {
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
 .tap-dot {
@@ -435,7 +608,7 @@ a {
   place-items: center;
   overflow: hidden;
   text-align: center;
-  padding: 26px 16px 84px;
+  padding: 64px 16px 84px;
 }
 
 .wash {
@@ -613,6 +786,7 @@ a {
 .petal {
   position: absolute;
   top: -30px;
+  will-change: transform;
   border-radius: 80% 0 80% 0;
   animation: fall linear infinite;
   opacity: 0.8;
@@ -1179,13 +1353,6 @@ cite {
   padding-top: 230px;
 }
 
-.rsvp-spray {
-  position: absolute;
-  width: 300px;
-  right: -40px;
-  top: 20px;
-  opacity: 0.55;
-}
 
 .rsvp-card {
   position: relative;
@@ -1284,6 +1451,16 @@ cite {
 
 /* ---------- animations ---------- */
 
+@keyframes seal-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.08;
+  }
+}
+
 @keyframes ink-draw {
   to {
     stroke-dashoffset: 0;
@@ -1311,16 +1488,6 @@ cite {
   100% {
     opacity: 0;
     transform: translate(calc(100vw + 40px), -120px) rotate(-14deg);
-  }
-}
-
-@keyframes shimmer {
-  0%,
-  100% {
-    background-position: 100% 0;
-  }
-  50% {
-    background-position: 0% 0;
   }
 }
 
@@ -1464,10 +1631,6 @@ cite {
     padding: 48px 20px;
   }
 
-  .rsvp-spray {
-    width: 180px;
-    right: -60px;
-  }
 
   .music-toggle {
     right: 14px;
@@ -1524,15 +1687,18 @@ cite {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
-  .petals {
+  .petals,
+  .ink-dove {
     display: none;
+  }
+  .hero-art img,
+  .ink-glow,
+  .tap-dot {
+    animation: none;
+  }
+  .reveal,
+  .hero-step,
+  .ink-text {
+    transform: none !important;
   }
 }

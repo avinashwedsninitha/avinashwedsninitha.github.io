@@ -1,15 +1,13 @@
 import { wedding } from '../config'
-import { Cross, Divider } from './Ornaments'
+import { Cross, Divider, FloralSpray } from './Ornaments'
 import { Reveal } from './Reveal'
-import { Bouquet } from './Florals'
 
 export function Rsvp() {
   const { whatsapp, phones, message } = wedding.rsvp
   const wa = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}` : ''
   return (
     <section className="section rsvp" id="rsvp">
-      <Bouquet corner="tr" size={240} />
-      <Bouquet corner="bl" size={240} />
+      <FloralSpray className="rsvp-spray" />
       <Reveal className="rsvp-card">
         <img className="rsvp-couple" src={wedding.closingCutout} alt="" loading="lazy" decoding="async" />
         <Cross className="rsvp-cross" />

@@ -22,7 +22,7 @@ export function Envelope({ onOpen }: { onOpen: () => void }) {
         setStarted(true)
       }
     }
-    document.fonts?.load('64px "Great Vibes"').then(go, go)
+    document.fonts?.load('64px "Parisienne"').then(go, go)
     const t = window.setTimeout(go, 1500)
     return () => window.clearTimeout(t)
   }, [])

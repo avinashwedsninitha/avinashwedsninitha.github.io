@@ -2,11 +2,15 @@ import { wedding } from '../config'
 import { downloadIcs, googleCalendarUrl } from '../lib/calendar'
 import { Divider, EventIcon } from './Ornaments'
 import { Reveal } from './Reveal'
+import { Bouquet, Garland } from './Florals'
 
 export function Events() {
   const couple = `${wedding.groom.name} & ${wedding.bride.name}`
   return (
     <section className="section events" id="events">
+      <Garland className="garland-top" />
+      <Bouquet corner="tr" size={210} style={{ top: 30 }} className="b-soft" />
+      <Bouquet corner="bl" size={220} className="b-soft" />
       <Reveal>
         <p className="eyebrow">Save the date</p>
         <h2 className="section-title">Wedding Celebrations</h2>

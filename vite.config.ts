@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 // Relative base so the build works at https://<user>.github.io/invitation/
 // (or any sub-path / custom domain) without changes.
-// Two pages: the plain invitation at / and the floral version at /floral/.
+// Two pages: the floral version at / and the plain one at /plain/.
 export default defineConfig({
   base: './',
   plugins: [react()],
@@ -11,7 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        floral: 'floral/index.html',
+        plain: 'plain/index.html',
       },
     },
   },

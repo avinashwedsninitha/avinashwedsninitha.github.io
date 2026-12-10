@@ -1,7 +1,6 @@
 import { wedding, type Person } from '../config'
 import { Divider, FloralSpray } from './Ornaments'
 import { Reveal } from './Reveal'
-import { Bouquet } from './Florals'
 
 function PersonText({ p, side }: { p: Person; side: 'left' | 'right' }) {
   return (
@@ -19,8 +18,6 @@ function PersonText({ p, side }: { p: Person; side: 'left' | 'right' }) {
 export function Couple() {
   return (
     <section className="section couple" id="couple">
-      <Bouquet corner="tr" size={210} className="b-soft" />
-      <Bouquet corner="bl" size={210} className="b-soft" />
       <Reveal>
         <p className="eyebrow">Two hearts, one faith</p>
         <h2 className="section-title">The Bride &amp; Groom</h2>
