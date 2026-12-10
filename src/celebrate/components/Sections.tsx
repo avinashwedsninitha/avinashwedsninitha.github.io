@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { wedding, type Person } from '../config'
 import { downloadIcs, googleCalendarUrl } from '../lib/calendar'
 import { Cross, Dove, EventIcon } from './Ornaments'
-import { ArchWindow, GoldRule, RoseWindow } from './Glass'
+import { GoldRule, RoseWindow } from './Glass'
 import { Reveal } from './Reveal'
 
 export function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
@@ -91,8 +91,9 @@ export function Couple() {
   return (
     <section className="p-section p-couple" id="couple">
       <Heading eyebrow="Two hearts, one faith" title="The Bride & Groom" />
-      <Reveal className="couple-arch">
-        <ArchWindow src={wedding.coupleCutout} alt={`${wedding.groom.name} and ${wedding.bride.name}`} className="arch-svg" />
+      <Reveal className="couple-art">
+        <span className="couple-halo" aria-hidden />
+        <img src={wedding.coupleCutout} alt={`${wedding.groom.name} and ${wedding.bride.name}`} loading="lazy" decoding="async" />
       </Reveal>
       <div className="people">
         <PersonCard p={wedding.groom} tone="mint" />

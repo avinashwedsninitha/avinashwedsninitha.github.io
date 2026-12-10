@@ -77,7 +77,7 @@ export default function App() {
         <span className="sky-dusk" />
         <span className="sky-dawn" />
       </div>
-      <canvas ref={canvas} className="petal-canvas" aria-hidden />
+      <canvas ref={canvas} className={`petal-canvas ${opened ? '' : 'is-front'}`} aria-hidden />
 
       <Intro
         scene={scene}
@@ -85,7 +85,7 @@ export default function App() {
         onOpen={() => {
           play()
           setDawn(true)
-          window.setTimeout(() => setOpened(true), 900)
+          window.setTimeout(() => setOpened(true), 1100)
         }}
       />
       <MusicToggle playing={playing} available={hasMusic && opened} onToggle={toggle} />

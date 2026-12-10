@@ -1,5 +1,3 @@
-import { useId } from 'react'
-
 /* Jewel "glass" (sapphire, amethyst, gold, ivory, rose) with gold "leading". */
 export const GLASS = ['#3E4BA8', '#7A5BC0', '#D9B566', '#F4EBD8', '#B86A7A', '#5A79C9']
 const LEAD = '#C9A253'
@@ -39,58 +37,6 @@ export function RoseWindow({ className = '' }: { className?: string }) {
   )
 }
 
-/**
- * A gothic pointed-arch window: a band of jewel glass panes with gold leading,
- * framing a picture.
- */
-export function ArchWindow({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
-  const id = useId().replace(/:/g, '')
-  const outer = 'M0 400V172C0 86 62 26 150 0C238 26 300 86 300 172V400Z'
-  const inner = 'M20 400V176C20 100 74 48 150 24C226 48 280 100 280 176V400Z'
-  const panes = 26
-  return (
-    <svg viewBox="0 0 300 400" className={className} role="img" aria-label={alt}>
-      <defs>
-        <clipPath id={`band${id}`}>
-          <path d={`${outer}${inner}`} clipRule="evenodd" fillRule="evenodd" />
-        </clipPath>
-        <clipPath id={`in${id}`}>
-          <path d={inner} />
-        </clipPath>
-        <linearGradient id={`fade${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".72" stopColor="#fff" stopOpacity="0" />
-          <stop offset="1" stopColor="#fff" stopOpacity=".9" />
-        </linearGradient>
-      </defs>
-
-      <g clipPath={`url(#band${id})`}>
-        {Array.from({ length: panes }, (_, i) => {
-          const a0 = (-200 + (i * 220) / panes) * (Math.PI / 180)
-          const a1 = (-200 + ((i + 1) * 220) / panes) * (Math.PI / 180)
-          const cx = 150
-          const cy = 210
-          const R = 400
-          return (
-            <path
-              key={i}
-              d={`M${cx} ${cy}L${cx + Math.cos(a0) * R} ${cy + Math.sin(a0) * R}L${cx + Math.cos(a1) * R} ${cy + Math.sin(a1) * R}Z`}
-              fill={GLASS[i % GLASS.length]}
-              stroke={LEAD}
-              strokeWidth="1.2"
-            />
-          )
-        })}
-      </g>
-
-      <path d={inner} fill="#FFFBF4" />
-      <image href={src} x="20" y="24" width="260" height="376" preserveAspectRatio="xMidYMid slice" clipPath={`url(#in${id})`} />
-      <path d={inner} fill={`url(#fade${id})`} />
-      <path d={outer} fill="none" stroke={LEAD} strokeWidth="2.4" />
-      <path d={inner} fill="none" stroke={LEAD} strokeWidth="1.6" />
-      <circle cx="150" cy="12" r="4" fill={LEAD} />
-    </svg>
-  )
-}
 
 /** Soft heavenly rays falling from above. */
 export function Rays({ className = '' }: { className?: string }) {

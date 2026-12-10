@@ -5,9 +5,10 @@ import type { PetalScene } from '../scene/PetalScene'
 type Status = 'pending' | 'ok' | 'fail'
 
 /**
- * Opening screen. Points of light gather into a cross, then become the
- * couple's monogram; the names and date appear beneath. A tap bursts the
- * light into petals and dawn breaks over the invitation.
+ * Opening screen: closed church doors. Gold light gathers on them into a
+ * cross, then the couple's monogram; the names and date appear beneath.
+ * A tap swings the doors open, light floods through and the invitation
+ * is waiting inside.
  */
 export function Intro({ scene, status, onOpen }: { scene: RefObject<PetalScene | null>; status: Status; onOpen: () => void }) {
   const [stage, setStage] = useState(0) // 0 start · 1 cross · 2 monogram · 3 words · 4 hint
@@ -46,7 +47,7 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<PetalScene |
     scene.current?.formMonogram(0.9)
     scene.current?.burst(2.6)
     onOpen()
-    window.setTimeout(() => setGone(true), 2200)
+    window.setTimeout(() => setGone(true), 3200)
   }
 
   return (
@@ -58,6 +59,18 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<PetalScene |
       onClick={open}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && open()}
     >
+      <div className="doors" aria-hidden>
+        {['l', 'r'].map((side) => (
+          <div key={side} className={`door door-${side}`}>
+            <span className="panel panel-top" />
+            <span className="panel panel-bottom" />
+            <span className="ring" />
+          </div>
+        ))}
+        <span className="seam" />
+        <span className="flood" />
+      </div>
+
       <p className="intro-top">In the name of the Father, the Son &amp; the Holy Spirit</p>
 
       {status === 'fail' && (
