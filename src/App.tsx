@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { wedding } from './config'
-import { Envelope } from './components/Envelope'
+import { Doors } from './components/Doors'
 import { Hero } from './components/Hero'
 import { Verse } from './components/Verse'
 import { Countdown } from './components/Countdown'
@@ -45,10 +45,10 @@ export default function App() {
       {wedding.music && (
         <audio ref={audio} src={wedding.music} loop preload="auto" onCanPlay={() => setHasMusic(true)} />
       )}
-      <Envelope
+      <Doors
         onOpen={() => {
           play()
-          window.setTimeout(() => setOpened(true), 1100)
+          window.setTimeout(() => setOpened(true), 1300)
         }}
       />
       <MusicToggle playing={playing} available={hasMusic && opened} onToggle={toggle} />

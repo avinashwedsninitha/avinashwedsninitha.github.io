@@ -1,14 +1,13 @@
 import { wedding, type Person } from '../config'
-import { Divider } from './Ornaments'
-import { Photo } from './Photo'
+import { Divider, FloralSpray } from './Ornaments'
 import { Reveal } from './Reveal'
 
-function PersonCard({ p, side }: { p: Person; side: 'left' | 'right' }) {
+function PersonText({ p, side }: { p: Person; side: 'left' | 'right' }) {
   return (
-    <Reveal className={`person person-${side}`} delay={side === 'right' ? 150 : 0}>
-      <div className="arch">
-        <Photo src={p.photo} alt={p.fullName} className="arch-photo" placeholder={p.name[0]} />
-      </div>
+    <Reveal className={`person person-${side}`} delay={side === 'right' ? 200 : 100}>
+      <span className="person-initial script-gold" aria-hidden>
+        {p.name[0]}
+      </span>
       <p className="eyebrow">{p.role}</p>
       <h3 className="person-name">{p.fullName}</h3>
       <p className="person-parents">{p.parents}</p>
@@ -25,11 +24,14 @@ export function Couple() {
         <Divider />
       </Reveal>
       <div className="couple-grid">
-        <PersonCard p={wedding.groom} side="left" />
-        <div className="couple-and" aria-hidden>
-          &amp;
-        </div>
-        <PersonCard p={wedding.bride} side="right" />
+        <PersonText p={wedding.groom} side="left" />
+        <Reveal className="couple-portrait">
+          <div className="portrait-arch" />
+          <FloralSpray className="portrait-spray portrait-spray-l" />
+          <FloralSpray className="portrait-spray portrait-spray-r" />
+          <img src={wedding.coupleCutout} alt={`${wedding.groom.name} and ${wedding.bride.name}`} loading="lazy" decoding="async" />
+        </Reveal>
+        <PersonText p={wedding.bride} side="right" />
       </div>
       <Reveal className="second-verse">
         <p>“{wedding.secondVerse.text}”</p>

@@ -7,7 +7,6 @@
 export type Person = {
   name: string
   fullName: string
-  photo: string
   parents: string
   role: string
 }
@@ -30,7 +29,6 @@ export const wedding = {
   groom: {
     name: 'Avinash',
     fullName: 'Avinash [Surname]',
-    photo: 'images/groom.jpg',
     parents: 'Son of Mr. [Father’s Name] & Mrs. [Mother’s Name]',
     role: 'The Groom',
   } satisfies Person,
@@ -38,7 +36,6 @@ export const wedding = {
   bride: {
     name: 'Ninitha',
     fullName: 'Ninitha [Surname]',
-    photo: 'images/bride.jpg',
     parents: 'Daughter of Mr. [Father’s Name] & Mrs. [Mother’s Name]',
     role: 'The Bride',
   } satisfies Person,
@@ -48,8 +45,10 @@ export const wedding = {
   dateLabel: 'Wednesday, 13th January 2027',
   cityLabel: 'Vanasthalipuram, Hyderabad',
 
-  heroPhoto: 'images/couple-hero.jpg',
-  couplePhoto: 'images/couple.jpg',
+  /** Cut-out photos (transparent background). */
+  heroCutout: 'images/couple-garland.webp',
+  coupleCutout: 'images/couple-seated.webp',
+  storyCutout: 'images/couple-rings.webp',
 
   hashtag: '#AvinashWedsNinitha',
 
@@ -112,12 +111,14 @@ export const wedding = {
 
   /** Gallery photos in /public/images. Missing ones are skipped automatically. */
   gallery: [
-    'images/gallery-1.jpg',
-    'images/gallery-2.jpg',
-    'images/gallery-3.jpg',
-    'images/gallery-4.jpg',
-    'images/gallery-5.jpg',
-    'images/gallery-6.jpg',
+    'images/gallery-1.webp',
+    'images/gallery-2.webp',
+    'images/gallery-3.webp',
+    'images/gallery-4.webp',
+    'images/gallery-5.webp',
+    'images/gallery-6.webp',
+    'images/gallery-7.webp',
+    'images/gallery-8.webp',
   ],
 
   rsvp: {

@@ -1,6 +1,5 @@
 import { wedding } from '../config'
 import { Divider } from './Ornaments'
-import { Photo } from './Photo'
 import { Reveal } from './Reveal'
 
 export function Story() {
@@ -14,7 +13,14 @@ export function Story() {
       </Reveal>
       <div className="story-layout">
         <Reveal className="story-photo-wrap">
-          <Photo src={wedding.couplePhoto} alt={`${wedding.groom.name} & ${wedding.bride.name}`} className="story-photo" placeholder="Our photo" />
+          <span className="story-halo" aria-hidden />
+          <img
+            className="story-photo"
+            src={wedding.storyCutout}
+            alt={`${wedding.groom.name} and ${wedding.bride.name} showing their rings`}
+            loading="lazy"
+            decoding="async"
+          />
         </Reveal>
         <ol className="timeline">
           {wedding.story.map((s, i) => (

@@ -15,10 +15,9 @@ Drop files into `public/` with these names (JPG, portrait shots work best for th
 
 | File | Used for |
 | --- | --- |
-| `public/images/couple-hero.jpg` | Soft background behind the names (landscape) |
-| `public/images/groom.jpg` | Groom arch portrait |
-| `public/images/bride.jpg` | Bride arch portrait |
-| `public/images/couple.jpg` | "Our Story" photo |
+| `public/images/couple-garland.webp` | Hero cut-out (transparent background) |
+| `public/images/couple-seated.webp` | Bride & Groom cut-out |
+| `public/images/couple-rings.webp` | Our Story cut-out |
 | `public/images/gallery-1.jpg` … `gallery-6.jpg` | Gallery (missing ones are skipped) |
 | `public/images/og-image.jpg` | Link preview on WhatsApp etc. (1200×630) |
 | `public/music/wedding.mp3` | Background music (starts when the envelope is opened) |
