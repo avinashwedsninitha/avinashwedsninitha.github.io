@@ -45,11 +45,8 @@ export const wedding = {
   dateLabel: 'Wednesday, 13th January 2027',
   cityLabel: 'Vanasthalipuram, Hyderabad',
 
-  /** Full-screen first photo: portrait for phones, landscape for wide screens. */
-  heroPhotos: {
-    portrait: 'images/hero-portrait.webp',
-    landscape: 'images/hero-landscape.webp',
-  },
+  /** Painted couple at the top of the page (cropped above the waist). */
+  heroArt: 'images/hero-art.webp',
   /** Cut-outs and illustrations with transparent backgrounds. */
   coupleCutout: 'images/ghibli-garland.webp',
   closingCutout: 'images/ghibli-festive.webp',
