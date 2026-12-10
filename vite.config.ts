@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 // Relative base so the build works at https://<user>.github.io/invitation/
 // (or any sub-path / custom domain) without changes.
-// Two pages: the floral version at / and the colourful one at /celebrate/.
+// Three pages: floral at /, the light church design at /celebrate/ and its dark twin at /dark/.
 export default defineConfig({
   base: './',
   plugins: [react()],
@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         celebrate: 'celebrate/index.html',
+        dark: 'dark/index.html',
       },
     },
   },
