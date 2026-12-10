@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { wedding } from '../config'
-import { Divider } from './Ornaments'
 import { Reveal } from './Reveal'
+import { Heading } from './Sections'
 
 /** Loads the configured photos and shows only the ones that exist. */
 function useAvailable(srcs: string[]) {
@@ -45,12 +45,8 @@ export function Gallery() {
   const placeholders = photos.length === 0
 
   return (
-    <section className="section gallery" id="gallery">
-      <Reveal>
-        <p className="eyebrow">Moments</p>
-        <h2 className="section-title">Captured with Love</h2>
-        <Divider />
-      </Reveal>
+    <section className="p-section p-gallery" id="gallery">
+      <Heading eyebrow="Moments" title="Captured with Love" />
       <div className="gallery-grid">
         {placeholders
           ? Array.from({ length: 6 }, (_, i) => (
