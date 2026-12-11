@@ -48,14 +48,6 @@ export function SoundGate({ music, onBegin }: { music: RefObject<WeddingMusic | 
         {w.bride.initial}
       </p>
       <p className="gate-hint">{t.beginHint}</p>
-      <p className="gate-sub">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
-          <path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="6.5" cy="17.5" r="2.5" fill="currentColor" />
-          <circle cx="17.5" cy="15.5" r="2.5" fill="currentColor" />
-        </svg>
-        {t.withMusic}
-      </p>
     </div>
   )
 }

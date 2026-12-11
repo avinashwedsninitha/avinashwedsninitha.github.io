@@ -193,6 +193,10 @@ export function Blessings() {
   if (!wedding.clergy.length && !wedding.compliments.length) return null
   return (
     <section className="p-section p-blessings" id="blessings">
+      <Reveal className="cd-art bless-art">
+        <span className="cd-halo" aria-hidden />
+        <img src="images/couple-saree.webp" alt={`${wedding.groom.name} and ${wedding.bride.name}`} loading="lazy" decoding="async" />
+      </Reveal>
       <Heading eyebrow={t.blessingsEyebrow} title={t.blessingsTitle} />
       <div className="bless-grid">
         {wedding.clergy.length > 0 && (

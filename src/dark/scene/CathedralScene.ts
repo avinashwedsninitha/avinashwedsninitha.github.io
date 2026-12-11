@@ -16,6 +16,8 @@ const BAY = 3 // distance between arches
 const BAYS = 11
 const ALTAR_Z = -27
 const SHAPES_Z = -25.2
+/** where the glide down the aisle stops: a few steps from the altar */
+const END_Z = -17
 
 type V = THREE.Vector3
 type Tween = { key: 'uT1' | 'uT2' | 'uT3'; from: number; to: number; start: number; dur: number }
@@ -53,6 +55,107 @@ function quad(a: V, c: V, b: V, steps = 20): V[] {
 }
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
+
+const circle = (cx: number, cy: number, z: number, r: number, steps = 40) =>
+  Array.from({ length: steps + 1 }, (_, i) => {
+    const a = (i / steps) * Math.PI * 2
+    return v(cx + Math.cos(a) * r, cy + Math.sin(a) * r, z)
+  })
+
+const ROSE = { y: 4.6, r: 0.72 }
+const TABLE_Z = ALTAR_Z + 1.1
+const STEP_TOP = FLOOR + 0.6
+/** where the candle flames burn (two great candlesticks and six on the altar) */
+const FLAMES: V[] = []
+
+/** The altar end, like an old cathedral: rose window, lancets, reredos, altar, candles, rail. */
+function sanctuary(main: V[][], faint: V[][]) {
+  FLAMES.length = 0
+  const z = ALTAR_Z
+  // the great east window: a tall pointed arch holding two lancets and a rose
+  const lancet = pointed(1.6, 2.2, 3.6, 28)
+  const wall = [v(-1.6, -0.2, z), ...lancet.map(([u, y]) => v(u, y, z)), v(1.6, -0.2, z)]
+  main.push([...wall, wall[0]])
+  main.push(pointed(1.45, 2.05, 3.6, 28).map(([u, y]) => v(u, y, z)))
+  for (const s of [-1, 1]) {
+    const sub = pointed(0.66, 0.95, 2.9, 14).map(([u, y]) => v(s * 0.8 + u, y, z))
+    main.push([v(s * 0.8 - 0.66, -0.2, z), ...sub, v(s * 0.8 + 0.66, -0.2, z)])
+    // stained-glass panes: little lights in each lancet
+    for (let y = 0.4; y < 2.9; y += 0.7) faint.push(circle(s * 0.8, y, z, 0.16, 14))
+  }
+  main.push([v(0, -0.2, z), v(0, ROSE.y - ROSE.r, z)])
+
+  // the rose window: rim, inner ring, twelve spokes and a ring of petals
+  main.push(circle(0, ROSE.y, z, ROSE.r, 56))
+  main.push(circle(0, ROSE.y, z, ROSE.r * 0.88, 56))
+  main.push(circle(0, ROSE.y, z, ROSE.r * 0.3, 24))
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2
+    main.push([v(Math.cos(a) * ROSE.r * 0.3, ROSE.y + Math.sin(a) * ROSE.r * 0.3, z), v(Math.cos(a) * ROSE.r * 0.88, ROSE.y + Math.sin(a) * ROSE.r * 0.88, z)])
+    const b = a + Math.PI / 12
+    main.push(circle(Math.cos(b) * ROSE.r * 0.62, ROSE.y + Math.sin(b) * ROSE.r * 0.62, z, ROSE.r * 0.13, 14))
+  }
+
+  // the reredos: a carved screen of small arches either side of the window
+  for (const s of [-1, 1]) {
+    for (let k = 0; k < 2; k++) {
+      const cx = s * (1.95 + k * 0.5)
+      const niche = pointed(0.2, 0.3, 0.9 - k * 0.25, 10).map(([u, y]) => v(cx + u, y, z + 0.05))
+      main.push([v(cx - 0.2, -0.3, z + 0.05), ...niche, v(cx + 0.2, -0.3, z + 0.05)])
+      // a pinnacle on top
+      const top = Math.max(...niche.map((p) => p.y))
+      faint.push([v(cx, top, z + 0.05), v(cx, top + 0.45, z + 0.05)])
+    }
+  }
+  faint.push([v(-2.85, -0.3, z + 0.05), v(2.85, -0.3, z + 0.05)])
+
+  // steps up to the altar
+  for (let k = 0; k < 3; k++) {
+    const zz = z + 3 - k * 0.45
+    const y = FLOOR + k * 0.2
+    faint.push([v(-2.3 + k * 0.2, y, zz), v(2.3 - k * 0.2, y, zz)])
+    faint.push([v(-2.3 + k * 0.2, y + 0.2, zz), v(2.3 - k * 0.2, y + 0.2, zz)])
+  }
+
+  // the altar: a table with a frontal of three arches and a cross
+  const tz = TABLE_Z
+  const top = STEP_TOP + 1.0
+  main.push([v(-1.15, STEP_TOP, tz), v(-1.15, top, tz), v(1.15, top, tz), v(1.15, STEP_TOP, tz)])
+  main.push([v(-1.3, top, tz + 0.08), v(1.3, top, tz + 0.08)])
+  main.push([v(-1.3, top + 0.06, tz + 0.08), v(1.3, top + 0.06, tz + 0.08)])
+  for (const cx of [-0.7, 0, 0.7]) {
+    const a = pointed(0.26, 0.38, STEP_TOP + 0.45, 10).map(([u, y]) => v(cx + u, y, tz + 0.02))
+    faint.push([v(cx - 0.26, STEP_TOP + 0.1, tz + 0.02), ...a, v(cx + 0.26, STEP_TOP + 0.1, tz + 0.02)])
+  }
+  main.push([v(0, STEP_TOP + 0.25, tz + 0.03), v(0, STEP_TOP + 0.85, tz + 0.03)])
+  main.push([v(-0.17, STEP_TOP + 0.68, tz + 0.03), v(0.17, STEP_TOP + 0.68, tz + 0.03)])
+  // six candles on the altar
+  for (const cx of [-0.95, -0.62, -0.3, 0.3, 0.62, 0.95]) {
+    const h = 0.32 + (0.95 - Math.abs(cx)) * 0.12
+    main.push([v(cx, top + 0.06, tz), v(cx, top + 0.06 + h, tz)])
+    FLAMES.push(v(cx, top + 0.14 + h, tz))
+  }
+
+  // two great candlesticks on the floor before the altar
+  for (const s of [-1, 1]) {
+    const cx = s * 1.95
+    const cz = tz + 1.1
+    main.push([v(cx - 0.22, STEP_TOP, cz), v(cx, STEP_TOP + 0.2, cz), v(cx + 0.22, STEP_TOP, cz)])
+    main.push([v(cx, STEP_TOP + 0.2, cz), v(cx, STEP_TOP + 1.9, cz)])
+    for (const y of [0.55, 1.1, 1.6]) main.push(circle(cx, STEP_TOP + y, cz, 0.07, 10))
+    main.push([v(cx - 0.14, STEP_TOP + 1.9, cz), v(cx + 0.14, STEP_TOP + 1.9, cz)])
+    main.push([v(cx, STEP_TOP + 1.9, cz), v(cx, STEP_TOP + 2.25, cz)])
+    FLAMES.push(v(cx, STEP_TOP + 2.36, cz))
+  }
+
+  // the altar rail, open in the middle
+  const rz = z + 3.6
+  for (const s of [-1, 1]) {
+    faint.push([v(s * 0.55, FLOOR + 0.75, rz), v(s * 2.3, FLOOR + 0.75, rz)])
+    faint.push([v(s * 0.55, FLOOR + 0.05, rz), v(s * 2.3, FLOOR + 0.05, rz)])
+    for (let x = 0.55; x <= 2.31; x += 0.25) faint.push([v(s * x, FLOOR + 0.05, rz), v(s * x, FLOOR + 0.75, rz)])
+  }
+}
 
 /** Every line of the building, as polylines. */
 function building() {
@@ -93,18 +196,9 @@ function building() {
   }
   for (let x = -NAVE_W; x <= NAVE_W + 0.01; x += 0.8) faint.push([v(x, FLOOR, 6), v(x, FLOOR, ALTAR_Z)])
 
-  // the great window behind the altar, with tracery
-  const lancet = pointed(1.6, 2.2, 3.2, 24)
-  const wall = [v(-1.6, -0.4, ALTAR_Z), ...lancet.map(([u, y]) => v(u, y, ALTAR_Z)), v(1.6, -0.4, ALTAR_Z)]
-  main.push([...wall, wall[0]])
-  for (const s of [-1, 1]) {
-    const sub = pointed(0.7, 1, 2.6, 12).map(([u, y]) => v(s * 0.8 + u, y, ALTAR_Z))
-    main.push([v(s * 0.8 - 0.7, -0.4, ALTAR_Z), ...sub, v(s * 0.8 + 0.7, -0.4, ALTAR_Z)])
-  }
-  main.push([v(0, -0.4, ALTAR_Z), v(0, 4.6, ALTAR_Z)])
-  // altar steps
-  for (let k = 0; k < 3; k++) faint.push([v(-2 + k * 0.3, FLOOR + k * 0.2, ALTAR_Z + 2 - k * 0.4), v(2 - k * 0.3, FLOOR + k * 0.2, ALTAR_Z + 2 - k * 0.4)])
-  return { main, faint }
+  const altar = { main: [] as V[][], faint: [] as V[][] }
+  sanctuary(altar.main, altar.faint)
+  return { main, faint, altar }
 }
 
 function segments(lines: V[][]) {
@@ -235,6 +329,41 @@ const dustVertex = /* glsl */ `
 `
 
 
+const flameVertex = /* glsl */ `
+  uniform float uTime;
+  uniform float uPR;
+  attribute float aSeed;
+  varying float vFade;
+  varying float vTw;
+  ${fadeChunk}
+  void main() {
+    vec3 p = position;
+    float f = sin(uTime * 7.0 + aSeed * 30.0) * 0.5 + sin(uTime * 11.3 + aSeed * 12.0) * 0.5;
+    p.y += f * 0.012;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    vFade = depthFade(mv.z);
+    vTw = 0.8 + 0.2 * f;
+    gl_PointSize = (26.0 + 5.0 * f) * uPR * (6.0 / -mv.z);
+    gl_Position = projectionMatrix * mv;
+  }
+`
+const flameFragment = /* glsl */ `
+  uniform float uAlpha;
+  varying float vFade;
+  varying float vTw;
+  void main() {
+    vec2 c = gl_PointCoord - 0.5;
+    c.y *= 0.62; // taller than wide, like a flame
+    float d = length(c);
+    float core = exp(-d * d * 260.0);
+    float halo = exp(-d * d * 22.0) * 0.35;
+    float a = core + halo;
+    if (a < 0.02) discard;
+    vec3 col = mix(vec3(1.0, 0.62, 0.22), vec3(1.0, 0.96, 0.85), core);
+    gl_FragColor = vec4(col, a * vTw * vFade * uAlpha);
+  }
+`
+
 const shapeVertex = /* glsl */ `
   uniform float uTime;
   uniform float uT1;
@@ -242,6 +371,7 @@ const shapeVertex = /* glsl */ `
   uniform float uT3;
   uniform float uPR;
   uniform float uSize;
+  uniform float uFix;
   attribute vec3 aScatter;
   attribute vec3 aCross;
   attribute vec3 aMono;
@@ -276,7 +406,7 @@ const shapeVertex = /* glsl */ `
     vTw = 0.8 + 0.2 * sin(uTime * 3.0 + s * 50.0);
     float form = max(p1, p2);
     vAlpha = mix(0.45, 1.0, form) * (1.0 - p3);
-    gl_PointSize = aSize * uSize * uPR * vTw * (10.0 / -mv.z);
+    gl_PointSize = aSize * uSize * uFix * uPR * vTw * (10.0 / -mv.z);
   }
 `
 const shapeFragment = /* glsl */ `
@@ -378,12 +508,15 @@ export class CathedralScene {
   private scrollY = 0
   private glow?: THREE.ShaderMaterial
   /** the building's materials and their full brightness, faded out on opening */
-  private fades: { m: THREE.ShaderMaterial; base: number }[] = []
+  private fades: { m: THREE.ShaderMaterial; base: number; nave?: boolean }[] = []
+  /** how bright the nave is: full while walking up the aisle, faint at the altar */
+  private naveDim = 1
   private onScroll = () => (this.scrollY = window.scrollY)
   private modeStart = 0
 
   /** Start the glide down the nave again from the doorway (after "Tap to begin"). */
   restart() {
+    this.naveDim = 1
     this.clock.start()
     this.mode = 'intro'
     this.modeStart = 0
@@ -416,23 +549,54 @@ export class CathedralScene {
     const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }
 
     // the building
-    const { main, faint } = building()
-    const lineMat = (alpha: number) =>
-      new THREE.ShaderMaterial({ vertexShader: lineVertex, fragmentShader: lineFragment, uniforms: { uColor: { value: GOLD }, uAlpha: { value: alpha } }, ...additive })
-    const mainLines = lineMat(0.5)
-    const faintLines = lineMat(0.16)
-    this.fades.push({ m: mainLines, base: 0.5 }, { m: faintLines, base: 0.16 })
-    this.building.push(new THREE.LineSegments(segments(main), mainLines), new THREE.LineSegments(segments(faint), faintLines))
-    const beadMat = new THREE.ShaderMaterial({
-      vertexShader: beadVertex,
-      fragmentShader: beadFragment,
-      uniforms: { uTime: { value: 0 }, uPR: { value: pr }, uSize: { value: mobile ? 5 : 6 }, uColor: { value: GOLD }, uAlpha: { value: 0.9 } },
+    const { main, faint, altar } = building()
+    const lineMat = (alpha: number, nave: boolean) => {
+      const m = new THREE.ShaderMaterial({ vertexShader: lineVertex, fragmentShader: lineFragment, uniforms: { uColor: { value: GOLD }, uAlpha: { value: alpha } }, ...additive })
+      this.fades.push({ m, base: alpha, nave })
+      return m
+    }
+    const beadMat = (nave: boolean) => {
+      const m = new THREE.ShaderMaterial({
+        vertexShader: beadVertex,
+        fragmentShader: beadFragment,
+        uniforms: { uTime: { value: 0 }, uPR: { value: pr }, uSize: { value: mobile ? 5 : 6 }, uColor: { value: GOLD }, uAlpha: { value: 0.9 } },
+        ...additive,
+      })
+      this.timed.push(m)
+      this.fades.push({ m, base: 0.9, nave })
+      return m
+    }
+    // the nave (fades back once the altar is reached) and the sanctuary (stays bright)
+    for (const [lines, nave] of [[{ main, faint }, true], [altar, false]] as const) {
+      this.building.push(
+        new THREE.LineSegments(segments(lines.main), lineMat(0.5, nave)),
+        new THREE.LineSegments(segments(lines.faint), lineMat(0.16, nave)),
+        new THREE.Points(beads(lines.main, mobile ? 0.22 : 0.16), beadMat(nave)),
+      )
+    }
+    this.building.forEach((o) => this.scene.add(o))
+
+    // candle flames on and before the altar
+    const fs = new Float32Array(FLAMES.length)
+    const fp = new Float32Array(FLAMES.length * 3)
+    FLAMES.forEach((f, i) => {
+      fp.set([f.x, f.y, f.z], i * 3)
+      fs[i] = Math.random()
+    })
+    const fg = new THREE.BufferGeometry()
+    fg.setAttribute('position', new THREE.BufferAttribute(fp, 3))
+    fg.setAttribute('aSeed', new THREE.BufferAttribute(fs, 1))
+    const flameMat = new THREE.ShaderMaterial({
+      vertexShader: flameVertex,
+      fragmentShader: flameFragment,
+      uniforms: { uTime: { value: 0 }, uPR: { value: pr }, uAlpha: { value: 1 } },
       ...additive,
     })
-    this.timed.push(beadMat)
-    this.fades.push({ m: beadMat, base: 0.9 })
-    this.building.push(new THREE.Points(beads(main, mobile ? 0.22 : 0.16), beadMat))
-    this.building.forEach((o) => this.scene.add(o))
+    this.timed.push(flameMat)
+    this.fades.push({ m: flameMat, base: 1 })
+    const flames = new THREE.Points(fg, flameMat)
+    this.building.push(flames)
+    this.scene.add(flames)
 
     // dust in the air
     const nd = mobile ? 500 : 900
@@ -459,10 +623,10 @@ export class CathedralScene {
 
     // light that gathers at the altar into the cross, then the monogram
     const n = mobile ? 4200 : 7500
-    const endDist = -8 - SHAPES_Z
+    const endDist = END_Z - SHAPES_Z
     const vh = 2 * Math.abs(endDist) * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))
     const vw = vh * this.camera.aspect
-    const size = Math.min(vw * 0.8, 6.4)
+    const size = Math.min(vw * 0.8, (6.4 * Math.abs(endDist)) / 17.2)
     const cy = LOOK.y + vh * 0.16
     const cross = sample(
       (ctx, s) => {
@@ -512,6 +676,7 @@ export class CathedralScene {
         uT3: { value: 0 },
         uPR: { value: pr },
         uSize: { value: mobile ? 2.6 : 3 },
+        uFix: { value: 1 },
       },
       ...additive,
     })
@@ -605,13 +770,23 @@ export class CathedralScene {
       // glide down the aisle over ~9s, then hold
       const k = Math.min(1, e / 9)
       const s = 1 - Math.pow(1 - k, 3)
-      cam.position.z = 7 - 15 * s
+      cam.position.z = 7 - (7 - END_Z) * s
       cam.position.y = 0.4 + 0.5 * s
+      // the walk now ends nearer the altar: keep the sparkles of the cross and A&N
+      // the size they had on the old, shorter walk, so they stay gold instead of merging into white
+      if (this.shapes) {
+        const oldZ = 7 - 15 * s
+        this.shapes.uniforms.uFix.value = (cam.position.z - SHAPES_Z) / (oldZ - SHAPES_Z)
+      }
+      // arriving at the altar, the arches of the aisle melt back so only the altar shines
+      const arrive = Math.min(1, Math.max(0, (e - 7) / 3))
+      this.naveDim = 1 - 0.88 * arrive * arrive * (3 - 2 * arrive)
+      this.fades.forEach((f) => (f.m.uniforms.uAlpha.value = f.base * (f.nave ? this.naveDim : 1)))
     } else if (this.mode === 'fly') {
       // fly forward while the cathedral dissolves into the dark
       const k = Math.min(1, e / 2.2)
       const fade = Math.pow(1 - Math.min(1, e / 1.6), 1.5)
-      this.fades.forEach((f) => (f.m.uniforms.uAlpha.value = f.base * fade))
+      this.fades.forEach((f) => (f.m.uniforms.uAlpha.value = f.base * fade * (f.nave ? this.naveDim : 1)))
       cam.position.z = this.flyFrom - 14 * k * k * k
       if (k >= 1) {
         // hidden by the flash of light: the building goes, the dust stays
