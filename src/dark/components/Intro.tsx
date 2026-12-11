@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react'
-import { wedding } from '../config'
+import { useI18n } from '../i18n'
 import type { CathedralScene } from '../scene/CathedralScene'
 
 type Status = 'pending' | 'ok' | 'fail'
@@ -10,6 +10,7 @@ type Status = 'pending' | 'ok' | 'fail'
  * A tap flies through the light into the invitation.
  */
 export function Intro({ scene, status, onOpen }: { scene: RefObject<CathedralScene | null>; status: Status; onOpen: () => void }) {
+  const { w: wedding, t } = useI18n()
   const [stage, setStage] = useState(0) // 0 start · 1 cross · 2 monogram · 3 words · 4 hint
   const [opening, setOpening] = useState(false)
   const [gone, setGone] = useState(false)
@@ -54,12 +55,12 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<CathedralSce
       className={`intro stage-${stage} ${status === 'fail' ? 'no-gl' : ''} ${opening ? 'is-opening' : ''}`}
       role="button"
       tabIndex={0}
-      aria-label="Tap to open the invitation"
+      aria-label={t.introHint}
       onClick={open}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && open()}
     >
 
-      <p className="intro-top">In the name of the Father, the Son &amp; the Holy Spirit</p>
+      <p className="intro-top">{t.introTop}</p>
 
       {status === 'fail' && (
         <p className="intro-mono" aria-hidden>
@@ -73,11 +74,11 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<CathedralSce
           <span className="intro-amp">&amp;</span>
           <span className="pearl-script">{wedding.bride.name}</span>
         </h1>
-        <p className="intro-date">13 · January · 2027</p>
+        <p className="intro-date">{t.introDate}</p>
       </div>
 
       <p className="intro-hint">
-        <span className="hint-dot" /> Tap to open your invitation
+        <span className="hint-dot" /> {t.introHint}
       </p>
     </div>
   )

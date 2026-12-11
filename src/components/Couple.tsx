@@ -1,4 +1,5 @@
-import { wedding, type Person } from '../config'
+import type { Person } from '../config'
+import { useI18n } from '../i18n'
 import { Divider, FloralSpray } from './Ornaments'
 import { Reveal } from './Reveal'
 import { Bouquet } from './Florals'
@@ -7,7 +8,7 @@ function PersonText({ p, side }: { p: Person; side: 'left' | 'right' }) {
   return (
     <Reveal className={`person person-${side}`} delay={side === 'right' ? 200 : 100}>
       <span className="person-initial script-gold" aria-hidden>
-        {p.name[0]}
+        {p.initial}
       </span>
       <p className="eyebrow">{p.role}</p>
       <h3 className="person-name">{p.fullName}</h3>
@@ -17,13 +18,14 @@ function PersonText({ p, side }: { p: Person; side: 'left' | 'right' }) {
 }
 
 export function Couple() {
+  const { w: wedding, t } = useI18n()
   return (
     <section className="section couple" id="couple">
       <Bouquet corner="tr" size={210} className="b-soft" />
       <Bouquet corner="bl" size={210} className="b-soft" />
       <Reveal>
-        <p className="eyebrow">Two hearts, one faith</p>
-        <h2 className="section-title">The Bride &amp; Groom</h2>
+        <p className="eyebrow">{t.coupleEyebrow}</p>
+        <h2 className="section-title">{t.coupleTitle}</h2>
         <Divider />
       </Reveal>
       <div className="couple-grid">

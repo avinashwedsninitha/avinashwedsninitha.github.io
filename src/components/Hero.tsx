@@ -1,4 +1,4 @@
-import { wedding } from '../config'
+import { useI18n } from '../i18n'
 import { Cross, Divider } from './Ornaments'
 import { Petals } from './Petals'
 import { Bouquet, Garland } from './Florals'
@@ -7,6 +7,7 @@ const step = (i: number) => ({ '--i': i }) as React.CSSProperties
 
 /** First page section: the painted couple on a soft watercolour wash, names in gold foil. */
 export function Hero({ ready }: { ready: boolean }) {
+  const { w: wedding, t } = useI18n()
   return (
     <header className={`story-hero ${ready ? 'is-ready' : ''}`} id="top">
       <div className="wash" aria-hidden>
@@ -43,7 +44,7 @@ export function Hero({ ready }: { ready: boolean }) {
         </p>
       </div>
 
-      <a className="scroll-cue" href="#verse" aria-label="Scroll down">
+      <a className="scroll-cue" href="#verse" aria-label={t.scrollDown}>
         <span />
       </a>
     </header>

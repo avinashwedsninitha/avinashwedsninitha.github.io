@@ -3,19 +3,23 @@ import { wedding } from './config'
 import { PetalScene } from './scene/PetalScene'
 import { Intro } from './components/Intro'
 import { Hero } from './components/Hero'
-import { Countdown, Couple, Events, Footer, Rsvp, Story, Verse } from './components/Sections'
+import { Blessings, Countdown, Couple, Events, Footer, Rsvp, Verse } from './components/Sections'
 import { Gallery } from './components/Gallery'
 import { MusicToggle } from './components/MusicToggle'
+import { WeddingMusic } from '../shared/music'
+import { SoundGate } from '../shared/SoundGate'
+import { LangToggle } from './i18n'
 
 export default function App() {
-  const audio = useRef<HTMLAudioElement | null>(null)
+  const music = useRef<WeddingMusic | null>(null)
   const canvas = useRef<HTMLCanvasElement | null>(null)
   const scene = useRef<PetalScene | null>(null)
   const [status, setStatus] = useState<'pending' | 'ok' | 'fail'>('pending')
   const [dawn, setDawn] = useState(false)
   const [opened, setOpened] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const [hasMusic, setHasMusic] = useState(false)
+  // the intro waits for "Tap to begin" so its music can play from the start
+  const [begun, setBegun] = useState(false)
 
   // Start the light scene (falls back to plain text if WebGL is unavailable).
   useEffect(() => {
@@ -51,52 +55,59 @@ export default function App() {
     document.body.style.overflow = opened ? '' : 'hidden'
   }, [opened])
 
-  const play = () => {
-    const a = audio.current
-    if (!a) return
-    a.volume = 0.55
-    a.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
-  }
+  // The organ starts as early as the browser allows (page load, or the first tap anywhere).
+  useEffect(() => {
+    const m = new WeddingMusic(wedding.music, setPlaying)
+    music.current = m
+    m.start()
+    return () => m.dispose()
+  }, [])
+
+  // the opening tap also counts as a tap, unless the guest has muted the music
+  const play = () => music.current?.start()
 
   const toggle = () => {
-    const a = audio.current
-    if (!a) return
-    if (a.paused) play()
-    else {
-      a.pause()
-      setPlaying(false)
-    }
+    const m = music.current
+    if (!m) return
+    if (m.playing) m.pause()
+    else m.resume()
   }
 
   return (
     <>
-      {wedding.music && (
-        <audio ref={audio} src={wedding.music} loop preload="auto" onCanPlay={() => setHasMusic(true)} />
-      )}
       <div className={`sky ${dawn ? 'is-dawn' : ''}`} aria-hidden>
         <span className="sky-dusk" />
         <span className="sky-dawn" />
       </div>
       <canvas ref={canvas} className={`petal-canvas ${opened ? '' : 'is-front'}`} aria-hidden />
 
-      <Intro
-        scene={scene}
-        status={status}
-        onOpen={() => {
-          play()
-          setDawn(true)
-          window.setTimeout(() => setOpened(true), 1100)
+      {begun && (
+        <Intro
+          scene={scene}
+          status={status}
+          onOpen={() => {
+            play()
+            setDawn(true)
+            window.setTimeout(() => setOpened(true), 1100)
+          }}
+        />
+      )}
+      <SoundGate
+        music={music}
+        onBegin={() => {
+          setBegun(true)
         }}
       />
-      <MusicToggle playing={playing} available={hasMusic && opened} onToggle={toggle} />
+      <LangToggle />
+      <MusicToggle playing={playing} available onToggle={toggle} />
       <main>
         <Hero ready={opened} />
         <Verse />
         <Countdown />
         <Couple />
-        <Story />
         <Events />
         <Gallery />
+        <Blessings />
         <Rsvp />
       </main>
       <Footer />

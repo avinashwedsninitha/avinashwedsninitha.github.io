@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { wedding } from '../config'
+import { useI18n } from '../i18n'
 import { Cross } from './Ornaments'
 import { GoldRule, Rays, RoseWindow } from './Glass'
 
@@ -7,12 +7,13 @@ const step = (i: number) => ({ '--i': i }) as CSSProperties
 
 /** Hero: the whole painting of the couple, standing before a stained-glass rose window. */
 export function Hero({ ready }: { ready: boolean }) {
+  const { w: wedding, t } = useI18n()
   return (
     <header className={`p-hero ${ready ? 'is-ready' : ''}`} id="top">
       <Rays />
       <div className="p-hero-inner">
         <p className="p-eyebrow h-step" style={step(0)}>
-          <Cross className="inline-cross" /> Together with their families
+          <Cross className="inline-cross" /> {t.heroEyebrow}
         </p>
 
         <div className="hero-stage h-step" style={step(1)}>
@@ -28,7 +29,7 @@ export function Hero({ ready }: { ready: boolean }) {
         </h1>
 
         <p className="p-invite h-step" style={step(3)}>
-          request the honour of your presence at their Holy Matrimony
+          {t.heroInvite}
         </p>
         <div className="h-step" style={step(4)}>
           <GoldRule />
@@ -41,7 +42,7 @@ export function Hero({ ready }: { ready: boolean }) {
         </p>
       </div>
 
-      <a className="p-scroll" href="#verse" aria-label="Scroll down">
+      <a className="p-scroll" href="#verse" aria-label={t.scrollDown}>
         <span />
       </a>
     </header>

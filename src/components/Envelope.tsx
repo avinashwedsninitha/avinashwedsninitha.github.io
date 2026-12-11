@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { wedding } from '../config'
+import { useI18n } from '../i18n'
 import { Cross, Dove } from './Ornaments'
 import { Bouquet, Garland } from './Florals'
 
@@ -9,6 +9,7 @@ import { Bouquet, Garland } from './Florals'
  * screen dissolves into the invitation (starting the music).
  */
 export function Envelope({ onOpen }: { onOpen: () => void }) {
+  const { w: wedding, t } = useI18n()
   const [started, setStarted] = useState(false)
   const [opening, setOpening] = useState(false)
   const [gone, setGone] = useState(false)
@@ -44,7 +45,7 @@ export function Envelope({ onOpen }: { onOpen: () => void }) {
       className={`ink-screen ${started ? 'is-writing' : ''} ${opening ? 'is-opening' : ''}`}
       role="button"
       tabIndex={0}
-      aria-label="Tap to open the invitation"
+      aria-label={t.sealHint}
       onClick={open}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && open()}
     >
@@ -80,24 +81,24 @@ export function Envelope({ onOpen }: { onOpen: () => void }) {
         <span className="envelope-letter">
           <Cross className="envelope-cross" />
           <span className="envelope-mono gold-script">
-            {g[0]}
+            {wedding.groom.initial}
             <em>&amp;</em>
-            {b[0]}
+            {wedding.bride.initial}
           </span>
         </span>
         <span className="envelope-front" />
         <span className="envelope-flap" />
         <span className="seal">
           <span>
-            {g[0]}
+            {wedding.groom.initial}
             <em>&amp;</em>
-            {b[0]}
+            {wedding.bride.initial}
           </span>
         </span>
       </div>
 
       <p className="ink-hint">
-        <span className="tap-dot" /> Tap the seal to open
+        <span className="tap-dot" /> {t.sealHint}
       </p>
     </div>
   )

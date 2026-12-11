@@ -381,6 +381,13 @@ export class CathedralScene {
   private fades: { m: THREE.ShaderMaterial; base: number }[] = []
   private onScroll = () => (this.scrollY = window.scrollY)
   private modeStart = 0
+
+  /** Start the glide down the nave again from the doorway (after "Tap to begin"). */
+  restart() {
+    this.clock.start()
+    this.mode = 'intro'
+    this.modeStart = 0
+  }
   private flyFrom = 0
   private pointer = { x: 0, y: 0 }
   private eased = { x: 0, y: 0 }

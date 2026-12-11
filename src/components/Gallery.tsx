@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { wedding } from '../config'
+import { useI18n } from '../i18n'
 import { Divider } from './Ornaments'
 import { Reveal } from './Reveal'
 
@@ -27,6 +28,7 @@ function useAvailable(srcs: string[]) {
 }
 
 export function Gallery() {
+  const { t } = useI18n()
   const photos = useAvailable(wedding.gallery)
   const [open, setOpen] = useState<number | null>(null)
 
@@ -47,8 +49,8 @@ export function Gallery() {
   return (
     <section className="section gallery" id="gallery">
       <Reveal>
-        <p className="eyebrow">Moments</p>
-        <h2 className="section-title">Captured with Love</h2>
+        <p className="eyebrow">{t.galleryEyebrow}</p>
+        <h2 className="section-title">{t.galleryTitle}</h2>
         <Divider />
       </Reveal>
       <div className="gallery-grid">
@@ -56,7 +58,9 @@ export function Gallery() {
           ? Array.from({ length: 6 }, (_, i) => (
               <Reveal key={i} className="gallery-item" delay={i * 70}>
                 <div className="photo-placeholder">
-                  <span>Photo {i + 1}</span>
+                  <span>
+                    {t.photo} {i + 1}
+                  </span>
                 </div>
               </Reveal>
             ))
