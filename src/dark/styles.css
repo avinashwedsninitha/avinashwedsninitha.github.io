@@ -1,5 +1,5 @@
 /* =========================================================
-   Night cathedral opening, then midnight blue, gold and ivory
+   Night cathedral — black, candle gold and ivory
    ========================================================= */
 
 :root {
@@ -80,36 +80,34 @@ a {
   opacity: 0;
   transition: opacity 2.6s ease;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(240, 213, 144, 0.22), transparent 50%),
-    radial-gradient(circle at 0% 45%, rgba(91, 63, 154, 0.35), transparent 40%),
-    radial-gradient(circle at 100% 75%, rgba(46, 58, 140, 0.4), transparent 42%),
-    radial-gradient(circle at 30% 110%, rgba(168, 90, 106, 0.22), transparent 40%),
-    linear-gradient(180deg, #141a45 0%, #10123a 50%, #0d0f2e 100%);
+    radial-gradient(ellipse at 50% -10%, rgba(240, 213, 144, 0.14), transparent 50%),
+    var(--night);
+  overflow: hidden;
 }
 
-/* twinkling gold, like light on a wedding veil */
+/* soft pools of candle-gold light drifting slowly behind the page */
 .sky-dawn::before,
 .sky-dawn::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.2px 1.2px at 12% 18%, #f6e2b0 50%, transparent 51%),
-    radial-gradient(1px 1px at 38% 72%, #f6e2b0 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 64% 34%, #fff4d6 50%, transparent 51%),
-    radial-gradient(1px 1px at 86% 58%, #f6e2b0 50%, transparent 51%),
-    radial-gradient(1.3px 1.3px at 22% 88%, #fff4d6 50%, transparent 51%),
-    radial-gradient(1px 1px at 72% 92%, #f6e2b0 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 50% 8%, #fff4d6 50%, transparent 51%);
-  background-size: 280px 320px;
-  animation: twinkle 5s ease-in-out infinite;
+  width: 110vmax;
+  height: 110vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 174, 94, 0.12) 0%, rgba(212, 174, 94, 0.04) 38%, transparent 62%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.sky-dawn::before {
+  left: -35vmax;
+  top: -20vmax;
 }
 
 .sky-dawn::after {
-  background-size: 190px 230px;
-  background-position: 60px 90px;
-  animation-delay: -2.5s;
-  opacity: 0.7;
+  right: -40vmax;
+  bottom: -35vmax;
+  background: radial-gradient(circle, rgba(240, 213, 144, 0.1) 0%, rgba(168, 132, 62, 0.03) 38%, transparent 62%);
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
 }
 
 .sky.is-dawn .sky-dawn {
@@ -199,7 +197,7 @@ a {
   padding: 100px 22px;
   text-align: center;
   overflow: clip;
-  background: linear-gradient(180deg, rgba(13, 15, 46, 0.35), rgba(13, 15, 46, 0.1) 50%, rgba(13, 15, 46, 0.35));
+  background: linear-gradient(180deg, rgba(10, 10, 18, 0.35), rgba(10, 10, 18, 0.1) 50%, rgba(10, 10, 18, 0.35));
   border-top: 1px solid var(--line-faint);
 }
 
@@ -415,14 +413,6 @@ a {
   margin: 0 6px;
 }
 
-.flood {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 40%, rgba(255, 244, 214, 1) 0%, rgba(240, 213, 144, 0.75) 35%, rgba(212, 174, 94, 0) 75%);
-}
-
 .intro.is-opening {
   opacity: 0;
   visibility: hidden;
@@ -435,10 +425,6 @@ a {
   opacity: 0;
   transform: translateY(-10px);
   transition: all 0.6s ease;
-}
-
-.intro.is-opening .flood {
-  animation: flood 2.5s ease forwards;
 }
 
 /* ---------- hero ---------- */
@@ -680,9 +666,9 @@ a {
   gap: 6px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: radial-gradient(circle, rgba(240, 213, 144, 0.1) 0%, rgba(13, 15, 46, 0.5) 70%);
+  background: radial-gradient(circle, rgba(240, 213, 144, 0.1) 0%, rgba(10, 10, 18, 0.5) 70%);
   box-shadow:
-    inset 0 0 0 4px rgba(13, 15, 46, 0.6),
+    inset 0 0 0 4px rgba(10, 10, 18, 0.6),
     inset 0 0 0 5px rgba(212, 174, 94, 0.25),
     0 0 30px -10px rgba(240, 213, 144, 0.45);
 }
@@ -744,7 +730,7 @@ a {
   padding: 28px 26px 30px;
   border-radius: 22px;
   border: 1px solid var(--line-faint);
-  background: rgba(13, 15, 46, 0.5);
+  background: rgba(10, 10, 18, 0.5);
 }
 
 .person-initial {
@@ -843,7 +829,7 @@ a {
   height: 11px;
   rotate: 45deg;
   border: 1px solid var(--gold);
-  background: #141a45;
+  background: #0b0b14;
   box-shadow: 0 0 12px rgba(240, 213, 144, 0.5);
 }
 
@@ -1069,7 +1055,7 @@ a {
   padding: 0 30px 44px;
   border-radius: 26px;
   border: 1px solid var(--line-faint);
-  background: rgba(13, 15, 46, 0.55);
+  background: rgba(10, 10, 18, 0.55);
 }
 
 .rsvp-art {
@@ -1116,22 +1102,17 @@ a {
 .p-footer {
   padding: 80px 20px 110px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(13, 15, 46, 0.4), #0a0b24);
+  background: linear-gradient(180deg, rgba(10, 10, 18, 0.4), #050509);
   border-top: 1px solid var(--line-faint);
   color: var(--ivory);
 }
 
 .footer-rings {
   display: block;
-  width: 56px;
-  margin: 0 auto 16px;
-  color: var(--gold-light);
-  filter: drop-shadow(0 0 12px rgba(240, 213, 144, 0.45));
-}
-
-.footer-rings svg {
-  width: 100%;
+  width: 92px;
   height: auto;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 0 14px rgba(240, 213, 144, 0.4));
 }
 
 .footer-names {
@@ -1210,25 +1191,15 @@ a {
 
 /* ---------- animations ---------- */
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.35;
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
   }
   50% {
-    opacity: 1;
-  }
-}
-
-@keyframes flood {
-  0% {
-    opacity: 0;
-  }
-  65% {
-    opacity: 1;
+    transform: translate(18vmax, 12vmax) scale(1.15);
   }
   100% {
-    opacity: 0;
+    transform: translate(6vmax, 30vmax) scale(0.95);
   }
 }
 
@@ -1316,6 +1287,10 @@ a {
 @media (min-width: 761px) {
   .p-section {
     padding: 130px 40px;
+  }
+  /* keep room above the card for the photo that rises out of it */
+  .p-rsvp {
+    padding-top: 260px;
   }
   .people {
     grid-template-columns: 1fr auto 1fr;

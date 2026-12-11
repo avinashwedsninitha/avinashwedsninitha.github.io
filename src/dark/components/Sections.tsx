@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { wedding, type Person } from '../config'
 import { downloadIcs, googleCalendarUrl } from '../lib/calendar'
 import { Cross, Dove, EventIcon } from './Ornaments'
-import { GothicFrame, GoldRule } from './Glass'
+import { GothicFrame, GoldRule, WeddingRings } from './Glass'
 import { Reveal } from './Reveal'
 
 export function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
@@ -214,9 +214,7 @@ export function Rsvp() {
 export function Footer() {
   return (
     <footer className="p-footer">
-      <span className="footer-rings" aria-hidden>
-        <EventIcon kind="rings" />
-      </span>
+      <WeddingRings className="footer-rings" />
       <p className="footer-names">
         <span className="pearl-script">{wedding.groom.name[0]}</span>
         <em>&amp;</em>

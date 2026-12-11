@@ -4,7 +4,8 @@ import * as THREE from 'three'
  * A cathedral drawn in lines of gold light. The camera glides down the nave
  * towards the altar, where drifting light gathers into a cross and then the
  * couple's monogram. Opening the invitation flies the camera through the
- * light; then the scene ends, so the page has a background of its own.
+ * light; afterwards the building is gone, and gold dust and twinkling
+ * glints keep floating behind the page.
  */
 
 const GOLD = new THREE.Color('#d9b566')
@@ -18,7 +19,7 @@ const SHAPES_Z = -25.2
 
 type V = THREE.Vector3
 type Tween = { key: 'uT1' | 'uT2' | 'uT3'; from: number; to: number; start: number; dur: number }
-type Mode = 'intro' | 'fly' | 'done'
+type Mode = 'intro' | 'fly' | 'dust'
 
 /** A pointed (gothic) arch spanning -w..w in (u, y), springing at y = sy. */
 function pointed(w: number, r: number, sy: number, steps = 18): [number, number][] {
@@ -292,6 +293,73 @@ const shapeFragment = /* glsl */ `
   }
 `
 
+/*
+ * Behind the page (after the opening): soft golden bokeh and twinkling
+ * four-point glints floating upwards. They ride with the camera and are
+ * spread to fill the screen's shape, so a tall phone gets the same density
+ * as a laptop. Nearer ones move more when the guest scrolls.
+ */
+const glowVertex = /* glsl */ `
+  uniform float uTime;
+  uniform float uPR;
+  uniform float uAspect;
+  uniform float uTanHalf;
+  uniform float uScroll;
+  uniform float uScale;
+  attribute vec3 aSeed3;
+  attribute float aKind;
+  varying float vKind;
+  varying float vAlpha;
+  varying float vSpin;
+  void main() {
+    float z = -3.0 - aSeed3.z * 8.0;
+    float halfH = -z * uTanHalf;
+    float near = 1.0 - aSeed3.z;
+    float rise = uTime * (0.018 + 0.03 * near) + uScroll * 0.00035 * (0.4 + near * 1.6);
+    float y = (fract(aSeed3.y + rise) * 2.4 - 1.2) * halfH;
+    float x = (aSeed3.x * 2.0 - 1.0) * halfH * uAspect * 1.1 + sin(uTime * 0.3 + aSeed3.y * 30.0) * 0.25;
+    vec4 mv = vec4(x, y, z, 1.0);
+    gl_Position = projectionMatrix * mv;
+    vKind = aKind;
+    float tw = 0.5 + 0.5 * sin(uTime * (0.35 + aSeed3.x * 0.6) + aSeed3.y * 60.0);
+    // bokeh breathe gently; glints sparkle
+    vAlpha = aKind > 0.5 ? pow(tw, 6.0) * mix(0.6, 1.0, near) : mix(0.55, 1.0, tw) * mix(0.55, 1.0, near);
+    vSpin = uTime * 0.4 + aSeed3.x * 6.28;
+    float px = aKind > 0.5 ? mix(10.0, 22.0, near) : mix(22.0, 86.0, near * near);
+    gl_PointSize = px * uScale * uPR;
+  }
+`
+const glowFragment = /* glsl */ `
+  uniform float uShow;
+  varying float vKind;
+  varying float vAlpha;
+  varying float vSpin;
+  void main() {
+    vec2 uv = gl_PointCoord - 0.5;
+    float d = length(uv);
+    float a;
+    vec3 col;
+    if (vKind > 0.5) {
+      // four-point star glint
+      float c = cos(vSpin), s = sin(vSpin);
+      vec2 q = mat2(c, -s, s, c) * uv;
+      float core = exp(-d * d * 70.0);
+      float rays = exp(-abs(q.x) * 38.0) * smoothstep(0.5, 0.0, abs(q.y)) + exp(-abs(q.y) * 38.0) * smoothstep(0.5, 0.0, abs(q.x));
+      a = core + rays * 0.65;
+      col = mix(vec3(0.96, 0.82, 0.52), vec3(1.0, 0.97, 0.88), core);
+    } else {
+      // soft bokeh disc with a slightly brighter rim
+      float disc = smoothstep(0.5, 0.4, d);
+      float rim = smoothstep(0.5, 0.44, d) - smoothstep(0.44, 0.34, d);
+      a = (disc * 0.16 + rim * 0.14);
+      col = vec3(0.94, 0.79, 0.48);
+    }
+    a *= vAlpha * uShow;
+    if (a < 0.004) discard;
+    gl_FragColor = vec4(col, a);
+  }
+`
+
 const LOOK = new THREE.Vector3(0, 1.1, ALTAR_Z)
 
 export class CathedralScene {
@@ -306,6 +374,12 @@ export class CathedralScene {
   private active = true
   private clock = new THREE.Clock()
   private mode: Mode = 'intro'
+  private building: THREE.Object3D[] = []
+  private scrollY = 0
+  private glow?: THREE.ShaderMaterial
+  /** the building's materials and their full brightness, faded out on opening */
+  private fades: { m: THREE.ShaderMaterial; base: number }[] = []
+  private onScroll = () => (this.scrollY = window.scrollY)
   private modeStart = 0
   private flyFrom = 0
   private pointer = { x: 0, y: 0 }
@@ -324,6 +398,7 @@ export class CathedralScene {
     this.resize()
     window.addEventListener('resize', this.onResize)
     window.addEventListener('pointermove', this.onPointer, { passive: true })
+    window.addEventListener('scroll', this.onScroll, { passive: true })
   }
 
   async build() {
@@ -337,8 +412,10 @@ export class CathedralScene {
     const { main, faint } = building()
     const lineMat = (alpha: number) =>
       new THREE.ShaderMaterial({ vertexShader: lineVertex, fragmentShader: lineFragment, uniforms: { uColor: { value: GOLD }, uAlpha: { value: alpha } }, ...additive })
-    this.scene.add(new THREE.LineSegments(segments(main), lineMat(0.5)))
-    this.scene.add(new THREE.LineSegments(segments(faint), lineMat(0.16)))
+    const mainLines = lineMat(0.5)
+    const faintLines = lineMat(0.16)
+    this.fades.push({ m: mainLines, base: 0.5 }, { m: faintLines, base: 0.16 })
+    this.building.push(new THREE.LineSegments(segments(main), mainLines), new THREE.LineSegments(segments(faint), faintLines))
     const beadMat = new THREE.ShaderMaterial({
       vertexShader: beadVertex,
       fragmentShader: beadFragment,
@@ -346,7 +423,9 @@ export class CathedralScene {
       ...additive,
     })
     this.timed.push(beadMat)
-    this.scene.add(new THREE.Points(beads(main, mobile ? 0.22 : 0.16), beadMat))
+    this.fades.push({ m: beadMat, base: 0.9 })
+    this.building.push(new THREE.Points(beads(main, mobile ? 0.22 : 0.16), beadMat))
+    this.building.forEach((o) => this.scene.add(o))
 
     // dust in the air
     const nd = mobile ? 500 : 900
@@ -433,6 +512,41 @@ export class CathedralScene {
     const pts = new THREE.Points(g, this.shapes)
     pts.frustumCulled = false
     this.scene.add(pts)
+    this.building.push(pts)
+
+    // the page's background: twinkling glints that ride with the camera
+    const ng = mobile ? 14 : 24
+    const gs = new Float32Array(ng * 3)
+    const gk = new Float32Array(ng)
+    for (let i = 0; i < ng; i++) {
+      gs[i * 3] = Math.random()
+      gs[i * 3 + 1] = Math.random()
+      gs[i * 3 + 2] = Math.random()
+      gk[i] = 1 // twinkling glints only (no bokeh discs)
+    }
+    const gg = new THREE.BufferGeometry()
+    gg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ng * 3), 3))
+    gg.setAttribute('aSeed3', new THREE.BufferAttribute(gs, 3))
+    gg.setAttribute('aKind', new THREE.BufferAttribute(gk, 1))
+    this.glow = new THREE.ShaderMaterial({
+      vertexShader: glowVertex,
+      fragmentShader: glowFragment,
+      uniforms: {
+        uTime: { value: 0 },
+        uPR: { value: pr },
+        uAspect: { value: this.camera.aspect },
+        uTanHalf: { value: Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) },
+        uScroll: { value: 0 },
+        uScale: { value: mobile ? 1 : 1.15 },
+        uShow: { value: 0 },
+      },
+      ...additive,
+    })
+    this.timed.push(this.glow)
+    const glowPts = new THREE.Points(gg, this.glow)
+    glowPts.frustumCulled = false
+    this.camera.add(glowPts)
+    this.scene.add(this.camera)
 
     this.clock.start()
     this.loop()
@@ -461,7 +575,7 @@ export class CathedralScene {
   }
 
   setActive(on: boolean) {
-    if (on === this.active || this.mode === 'done') return
+    if (on === this.active) return
     this.active = on
     if (on && !this.disposed) this.loop()
   }
@@ -487,14 +601,27 @@ export class CathedralScene {
       cam.position.z = 7 - 15 * s
       cam.position.y = 0.4 + 0.5 * s
     } else if (this.mode === 'fly') {
-      const k = Math.min(1, e / 1.8)
+      // fly forward while the cathedral dissolves into the dark
+      const k = Math.min(1, e / 2.2)
+      const fade = Math.pow(1 - Math.min(1, e / 1.6), 1.5)
+      this.fades.forEach((f) => (f.m.uniforms.uAlpha.value = f.base * fade))
       cam.position.z = this.flyFrom - 14 * k * k * k
-      if (k >= 1) this.mode = 'done' // hidden by the flash of light
+      if (k >= 1) {
+        // hidden by the flash of light: the building goes, the dust stays
+        this.mode = 'dust'
+        this.modeStart = t
+        this.building.forEach((o) => (o.visible = false))
+      }
+    } else {
+      // behind the page: drift gently, and let scrolling stir the dust
+      cam.position.z = 5 - Math.sin(t * 0.05) * 1.5
+      cam.position.y = 0.8 - this.scrollY * 0.0005
     }
     this.eased.x += (this.pointer.x - this.eased.x) * 0.04
     this.eased.y += (this.pointer.y - this.eased.y) * 0.04
     cam.position.x = this.eased.x * 0.8 + Math.sin(t * 0.15) * 0.15
-    cam.lookAt(LOOK.x + this.eased.x * 0.6, LOOK.y - this.eased.y * 0.6, LOOK.z)
+    const ly = this.mode === 'dust' ? cam.position.y + 0.3 : LOOK.y
+    cam.lookAt(LOOK.x + this.eased.x * 0.6, ly - this.eased.y * 0.6, LOOK.z)
   }
 
   private loop = () => {
@@ -510,12 +637,12 @@ export class CathedralScene {
       })
     }
     this.moveCamera(t)
-    if (this.mode === 'done') {
-      // the opening is over: clear the canvas and stop drawing for good
-      this.renderer.clear()
-      cancelAnimationFrame(this.raf)
-      this.active = false
-      return
+    if (this.glow) {
+      const u = this.glow.uniforms
+      u.uShow.value = this.mode === 'dust' ? Math.min(1, (t - this.modeStart) / 2.5) : 0
+      u.uScroll.value = this.scrollY
+      u.uAspect.value = this.camera.aspect
+      u.uTanHalf.value = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))
     }
     this.renderer.render(this.scene, this.camera)
   }
@@ -525,6 +652,7 @@ export class CathedralScene {
     cancelAnimationFrame(this.raf)
     window.removeEventListener('resize', this.onResize)
     window.removeEventListener('pointermove', this.onPointer)
+    window.removeEventListener('scroll', this.onScroll)
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh
       m.geometry?.dispose()

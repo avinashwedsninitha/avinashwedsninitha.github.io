@@ -36,16 +36,6 @@ export default function App() {
     }
   }, [])
 
-  // Only animate the scene while it can be seen (intro or hero on screen).
-  useEffect(() => {
-    if (!opened) return
-    const hero = document.getElementById('top')
-    if (!hero) return
-    const io = new IntersectionObserver(([e]) => scene.current?.setActive(e.isIntersecting), { threshold: 0 })
-    io.observe(hero)
-    return () => io.disconnect()
-  }, [opened])
-
   // Keep the page from scrolling behind the intro.
   useEffect(() => {
     document.body.style.overflow = opened ? '' : 'hidden'

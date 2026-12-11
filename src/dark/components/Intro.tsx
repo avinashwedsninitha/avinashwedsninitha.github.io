@@ -58,7 +58,6 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<CathedralSce
       onClick={open}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && open()}
     >
-      <span className="flood" aria-hidden />
 
       <p className="intro-top">In the name of the Father, the Son &amp; the Holy Spirit</p>
 

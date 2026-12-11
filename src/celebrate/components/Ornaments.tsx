@@ -139,9 +139,11 @@ export function EventIcon({ kind }: { kind: 'church' | 'rings' | 'glass' }) {
   if (kind === 'rings')
     return (
       <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden>
-        <circle {...common} cx="18" cy="28" r="11" />
-        <circle {...common} cx="30" cy="28" r="11" />
-        <path {...common} d="M15 12l3-5 3 5-3 3z" />
+        {/* interlocked: each ring has a small gap where it passes behind the other */}
+        <path {...common} d="M25.92 22.37A11 11 0 1 1 21.77 19.67" />
+        <path {...common} d="M22.08 37.63A11 11 0 1 1 26.23 40.33" />
+        {/* the stone, set on top of the right ring */}
+        <path {...common} d="M26 15l2-3h4l2 3-4 4zM26 15h8" />
       </svg>
     )
   return (
