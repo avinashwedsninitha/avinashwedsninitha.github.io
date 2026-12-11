@@ -40,6 +40,12 @@ export default function App() {
     }
   }, [])
 
+  // Always open at the top: a reload mid-page would otherwise show sections through the intro.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    window.scrollTo(0, 0)
+  }, [])
+
   // Keep the page from scrolling behind the intro.
   useEffect(() => {
     document.body.style.overflow = opened ? '' : 'hidden'
@@ -91,7 +97,7 @@ export default function App() {
       />
       <LangToggle />
       <MusicToggle playing={playing} available onToggle={toggle} />
-      <main>
+      <main className={opened ? '' : 'behind-intro'}>
         <Hero ready={opened} />
         <Verse />
         <Countdown />
@@ -101,7 +107,9 @@ export default function App() {
         <Blessings />
         <Rsvp />
       </main>
-      <Footer />
+      <div className={opened ? '' : 'behind-intro'}>
+        <Footer />
+      </div>
     </>
   )
 }
