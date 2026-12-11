@@ -114,13 +114,12 @@ export const wedding = {
 
   /** Gallery photos in /public/images. Missing ones are skipped automatically. */
   gallery: [
-    'images/gallery-1.webp',
-    'images/gallery-2.webp',
+    'images/gallery-1.jpg',
+    'images/gallery-2.jpg',
     'images/gallery-3.webp',
     'images/gallery-4.webp',
-    'images/gallery-5.webp',
     'images/gallery-6.webp',
-    'images/gallery-7.webp',
+    'images/gallery-7.jpg',
     'images/gallery-8.webp',
   ],
 

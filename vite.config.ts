@@ -1,10 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Relative base so the build works at https://<user>.github.io/invitation/
+// Relative base so the build works at https://avinashwedsninitha.github.io/
 // (or any sub-path / custom domain) without changes.
-// Pages: the dark church design at / (old /dark/ links redirect there),
-// the light church design at /celebrate/ and the original floral one at /floral/.
+// The invitation is at / (old /dark/ links redirect there).
 export default defineConfig({
   base: './',
   plugins: [react()],
@@ -12,9 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        celebrate: 'celebrate/index.html',
         dark: 'dark/index.html',
-        floral: 'floral/index.html',
       },
     },
   },

@@ -2,7 +2,7 @@
 
 A Christian wedding invitation built with React + TypeScript + Vite, deployed to GitHub Pages.
 
-Live: https://www.mruduladidde.com/invitation/
+Live: https://avinashwedsninitha.github.io/
 
 ## Edit the details
 

@@ -1,4 +1,4 @@
-import type { WeddingEvent } from '../config'
+import type { WeddingEvent } from '../shared/wedding'
 
 /** 2027-02-14T10:30 -> 20270214T103000 (floating local time). */
 const stamp = (iso: string) => iso.replace(/[-:]/g, '').slice(0, 13).padEnd(15, '0')
