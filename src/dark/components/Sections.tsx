@@ -291,6 +291,14 @@ export function Footer() {
   const { w: wedding } = useI18n()
   return (
     <footer className="p-footer">
+      <div className="footer-couple">
+        <img
+          src="images/couple-sofa.webp"
+          alt={`${wedding.groom.name} and ${wedding.bride.name}`}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <WeddingRings className="footer-rings" />
       <p className="footer-names">
         <span className="pearl-script">{wedding.groom.initial}</span>

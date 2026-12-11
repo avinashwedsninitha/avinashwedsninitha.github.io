@@ -133,9 +133,8 @@ export const wedding = {
     message: 'Hi! We received the invitation for Avinash & Ninitha’s wedding. We will be there to bless the couple 🙏',
   },
 
-  /** Background music in /public/music. Leave '' for none. */
-  /** Optional recording in /public/music. Leave '' to play the built-in bells and organ. */
-  music: '',
+  /** Recording in /public/music (Can't Help Falling in Love, instrumental). Leave '' for the built-in organ. */
+  music: 'music/cant-help-falling-in-love.m4a',
 
   closing: 'Your presence and prayers are the greatest gift to us.',
   hosts: 'Rev. Dr. Dattala Jesudanam & Smt. Govada Soniya',

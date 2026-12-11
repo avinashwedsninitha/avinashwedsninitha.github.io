@@ -131,10 +131,28 @@ export function useI18n() {
 }
 
 /** Small EN / తెలుగు switch, top right. */
+/** Slips away while the guest scrolls down; comes back on scrolling up or at the top. */
+function useHideOnScroll() {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 8) return
+      setHidden(y > 80 && y > last)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return hidden
+}
+
 export function LangToggle() {
   const { lang, setLang } = useI18n()
+  const hidden = useHideOnScroll()
   return (
-    <div className="lang-toggle" role="group" aria-label="Language / భాష">
+    <div className={`lang-toggle ${hidden ? 'is-hidden' : ''}`} role="group" aria-label="Language / భాష">
       <button className={lang === 'en' ? 'is-on' : ''} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
         English
       </button>

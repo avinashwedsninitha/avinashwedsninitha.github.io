@@ -70,7 +70,8 @@ export class WeddingMusic {
   start() {
     if (!this.wanted) return
     if (this.src) {
-      this.file ??= Object.assign(new Audio(this.src), { loop: true, volume: 0.55 })
+      // An <audio> element still plays when an iPhone is on silent; full volume for phone speakers.
+      this.file ??= Object.assign(new Audio(this.src), { loop: true, volume: 1, preload: 'auto' })
       this.file.play().then(() => this.set(true), () => this.waitForTap())
       return
     }

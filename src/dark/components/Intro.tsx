@@ -68,6 +68,10 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<CathedralSce
         </p>
       )}
 
+      <div className="intro-couple" aria-hidden>
+        <img src="images/intro-couple.webp" alt="" decoding="async" />
+      </div>
+
       <div className="intro-words">
         <h1 className="intro-names">
           <span className="pearl-script">{wedding.groom.name}</span>

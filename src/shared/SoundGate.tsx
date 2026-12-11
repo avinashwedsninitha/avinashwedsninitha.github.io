@@ -37,6 +37,8 @@ export function SoundGate({ music, onBegin }: { music: RefObject<WeddingMusic | 
       onClick={begin}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && begin()}
     >
+      {/* the couple's portrait, barely there, behind the monogram */}
+      <img className="gate-photo" src="images/gate-bg.webp" alt="" aria-hidden decoding="async" />
       <svg className="gate-cross" viewBox="0 0 24 40" aria-hidden>
         <path d="M10.5 0h3v11h9v3h-9v26h-3V14h-9v-3h9z" fill="currentColor" />
       </svg>
