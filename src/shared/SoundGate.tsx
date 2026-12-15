@@ -4,8 +4,7 @@ import type { WeddingMusic } from './music'
 
 /**
  * "Tap to begin": browsers only allow sound after a tap, so this one tap lets
- * the organ play through the whole intro. If the browser already allows sound,
- * it steps aside by itself.
+ * the organ play through the whole intro. After 5 seconds it steps aside by itself.
  */
 export function SoundGate({ music, onBegin }: { music: RefObject<WeddingMusic | null>; onBegin: () => void }) {
   const { w, t } = useI18n()
@@ -20,9 +19,10 @@ export function SoundGate({ music, onBegin }: { music: RefObject<WeddingMusic | 
     window.setTimeout(() => setGone(true), 900)
   }
 
-  // music already allowed: still show this screen for 5 seconds, then move on by itself
+  // No tap after 5 seconds: move on by itself (for guests who don't know to tap).
+  // If the phone held the music back, it starts on the guest's first touch anywhere.
   useEffect(() => {
-    const id = window.setTimeout(() => music.current?.playing && begin(), 5000)
+    const id = window.setTimeout(begin, 5000)
     return () => window.clearTimeout(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
