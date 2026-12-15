@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { useI18n } from '../i18n'
 import type { CathedralScene } from '../scene/CathedralScene'
 
@@ -37,6 +37,14 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<CathedralSce
     return () => timers.forEach(window.clearTimeout)
   }, [status, scene])
 
+  // Guests who don't know to tap: open by itself 5 seconds after the hint appears.
+  const openRef = useRef<() => void>(() => {})
+  useEffect(() => {
+    if (stage !== 4) return
+    const id = window.setTimeout(() => openRef.current(), 5000)
+    return () => window.clearTimeout(id)
+  }, [stage])
+
   if (gone) return null
 
   const open = () => {
@@ -49,6 +57,7 @@ export function Intro({ scene, status, onOpen }: { scene: RefObject<CathedralSce
     onOpen()
     window.setTimeout(() => setGone(true), 3200)
   }
+  openRef.current = open
 
   return (
     <div

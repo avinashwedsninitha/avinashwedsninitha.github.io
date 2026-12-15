@@ -20,9 +20,9 @@ export function SoundGate({ music, onBegin }: { music: RefObject<WeddingMusic | 
     window.setTimeout(() => setGone(true), 900)
   }
 
-  // music already allowed (or no sound at all): skip straight to the intro
+  // music already allowed: still show this screen for 5 seconds, then move on by itself
   useEffect(() => {
-    const id = window.setTimeout(() => music.current?.playing && begin(), 400)
+    const id = window.setTimeout(() => music.current?.playing && begin(), 5000)
     return () => window.clearTimeout(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
